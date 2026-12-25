@@ -120,7 +120,7 @@ Nothing on the site invents people, partners, reviews, numbers or licence number
 
 | Setting | Now | What to do |
 |---|---|---|
-| `FACEBOOK_URL` | `https://www.facebook.com/` (placeholder) | Put the Cargado Strategies Facebook page address here, then set `FACEBOOK_IS_PLACEHOLDER = false`. |
+| `FACEBOOK_URL` | the business page | The Facebook page address. |
 | `VIDEO.url` | empty, so the home page shows "Founder video coming soon" | Put the video file address (MP4) here. Also set `VIDEO.captions` (a `.vtt` captions file, needed for accessibility), `VIDEO.poster` (a still image) and `VIDEO.source` (`'founder'` or `'stock'`). The video never plays with sound by itself. |
 | `CONTACT_EMAIL` | `info@cargadostrategies.com` | The forms offer email too. The Privacy Policy writes the same address into `sections/legal/privacy/privacy.html`; change both together. |
 | `BOOKING` | 10-minute slots, 3:30 pm to 8:50 pm Winnipeg, 2 h lead, 60 days | The Contact page and `api/` both read it. |
@@ -202,7 +202,7 @@ For a category with `ownership: 'founder'` or `'both'`, also add its offer and c
 ## Before launch
 
 - Replace every `[bracket]` (search for `class="ph"`).
-- Set `FACEBOOK_URL`, `VIDEO`, `CONTACT_EMAIL`.
+- Set `VIDEO`, `CONTACT_EMAIL`.
 - Have the legal page and every commission notice reviewed by a lawyer in Canada, then remove the Draft banner.
 - Check each page on a phone and a desktop, with motion on and with reduced motion emulated.
 - Set `SITE_URL` to the real domain, run `npm run build`, and upload `dist/` (see *Build, serve and deploy*). After any edit in `site/`, build again before uploading.
