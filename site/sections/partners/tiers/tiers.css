@@ -1,6 +1,10 @@
 /* Three tiers as three columns of one table; choosing one fills the application (Tiers.js). */
-.tiers__intro { display: grid; gap: var(--space-m); }
-.tiers__facts { display: flex; flex-wrap: wrap; gap: 6px var(--space-l); font-weight: 600; }
+.member { container-type: inline-size; display: grid; gap: var(--space-xl); }
+/* "Community, Growth, Premier." is 11.6 em wide. */
+.member__title { font-size: 8.8cqi; }
+.tiers__intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-m) var(--space-xl); }
+.tiers__intro .t-lead { max-width: 54ch; }
+.tiers__facts { display: grid; gap: 4px; font-weight: 600; }
 .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); border-block: 1px solid var(--line); }
 .tier { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--space-m); padding: var(--space-l) clamp(16px, 2.4vw, 36px); }
 .tier:first-child { padding-left: 0; }
@@ -13,8 +17,12 @@
 .tier__price { font: 400 clamp(2.25rem, 1.4rem + 2.2vw, 3.75rem)/1 var(--font-display); letter-spacing: var(--track-display); }
 .tier:has(.tier__pick:checked) .tier__price { color: var(--accent); }
 .tier__list { display: grid; gap: 10px; align-content: start; }
-.tiers__foot { display: grid; gap: var(--space-l); justify-items: start; }
+.tier__price { transition: color var(--dur-hover); }
+.tiers__foot { display: grid; grid-template-columns: auto minmax(0, 66ch); justify-content: space-between; align-items: center; gap: var(--space-l) var(--space-xl); }
 @media (max-width: 899px) {
+  .member__title { font-size: 17.6cqi; }
+  .member { gap: var(--space-l); }
+  .tiers__foot { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .tiers { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .tier { grid-row: auto; grid-template-rows: none; row-gap: var(--space-s); padding: var(--space-l) 0; }
   .tier + .tier { border-left: 0; border-top: 1px solid var(--line); }

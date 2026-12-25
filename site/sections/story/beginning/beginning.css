@@ -1,3 +1,7 @@
-/* Where it began: the line, then the story read slowly. */
-.begin__text { max-width: 30em; }
+/* Where it began: the line from edge to edge, then the story read slowly under its second half. */
+.begin { container-type: inline-size; display: grid; gap: var(--space-xl); }
+.begin__title { font-size: 12.7cqi; }
+.begin__text { width: 52%; margin-left: 48%; }
+.begin__quote { width: 52%; margin-left: 48%; }
 .begin__quote figcaption { margin-top: var(--space-s); font-size: var(--fs-note); }
+@media (max-width: 899px) { .begin__title { font-size: 22cqi; } .begin__text, .begin__quote { width: auto; margin-left: 0; } }

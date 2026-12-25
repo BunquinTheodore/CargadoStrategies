@@ -1,7 +1,8 @@
-/* Insurance: the question, and the founder who answers it (her photo is 480 px wide, so it is never stretched). */
-.ins { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: clamp(28px, 6vw, 104px); row-gap: var(--space-l); align-items: end; }
-.ins__copy { display: grid; gap: var(--space-l); align-content: space-between; align-self: stretch; }
-.ins__copy > .eyebrow { margin-bottom: calc(-1 * var(--space-s)); }
+/* Insurance: the question across the page, then the founder who answers it (her photo is 480 px wide, so it is never stretched). */
+.ins { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); column-gap: clamp(28px, 7vw, 120px); row-gap: var(--space-xl); align-items: end; }
+.ins__title { grid-column: 1 / -1; font-size: clamp(3.125rem, 1rem + 8.1vw, 9.25rem); }
+.ins__copy { display: grid; gap: var(--space-l); justify-items: start; }
+.ins__copy .t-quote { max-width: 24em; }
 .ins__object figcaption { margin-top: var(--space-s); font: 500 var(--fs-note)/1.4 var(--font-ui); }
 @media (max-width: 899px) {
   .ins { grid-template-columns: minmax(0, 1fr); }

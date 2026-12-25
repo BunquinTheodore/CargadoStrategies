@@ -1,8 +1,7 @@
 <section class="sec" id="finder" data-alias="categories manufacturing legal mortgage real-estate accounting-and-tax financial-planning"
      data-open="categories-dialog:*" data-field="ink" aria-labelledby="finder-title">
-  <div class="wrap split">
-    <p class="eyebrow">Partners</p>
-    <h2 id="finder-title" class="t-statement">Who Does What, Near You.</h2>
+  <div class="wrap near">
+    <h2 id="finder-title" class="t-mega near__title"><span class="nw">Who Does What,</span> <span class="nw">Near You.</span></h2>
     <!-- The concierge: a service and a city open the WhatsApp sheet with both filled in. -->
     <form class="concierge" id="concierge" novalidate>
       <div class="concierge__fields">
@@ -14,13 +13,11 @@
           <label class="label" for="concierge-city">Your city</label>
           <input class="input" id="concierge-city" name="city" type="text" autocomplete="address-level2" maxlength="60" placeholder="e.g. Winnipeg">
         </div>
-      </div>
-      <div class="concierge__row">
         <button type="submit" class="btn btn--primary concierge__go">Get My Introduction <span class="btn__arrow" aria-hidden="true">→</span></button>
       </div>
     </form>
     <!-- The finder: shown once PARTNERS.length >= FINDER_MIN_PARTNERS. -->
-    <div class="finder split__wide" id="finder-root" data-tabs hidden>
+    <div class="finder" id="finder-root" data-tabs hidden>
       <div class="tabs__list finder__tabs">
         <button class="tabs__tab" type="button" id="ft-search" aria-controls="fp-search">Search</button>
         <button class="tabs__tab" type="button" id="ft-map" aria-controls="fp-map">Map</button>

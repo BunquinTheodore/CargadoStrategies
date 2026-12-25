@@ -1,4 +1,7 @@
-/* Three promises: each with what it means, on the shared label columns. */
-.value { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-col); row-gap: 8px; align-items: baseline; padding-block: clamp(20px, 2.4vw, 40px); }
-.value__body { font-size: var(--fs-lead); line-height: 1.5; color: var(--fg-muted); max-width: 46ch; }
+/* Three promises said at full voice, each answered beside it. */
+.vals__title { max-width: 16em; color: var(--fg-muted); margin-bottom: var(--space-xl); }
+.vals__list { display: grid; row-gap: clamp(40px, 5vw, 84px); }
+.value { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(28px, 6vw, 104px); row-gap: var(--space-m); align-items: end; }
+.value__title { font-size: var(--fs-statement); line-height: .94; letter-spacing: -.03em; }
+.value__body { font-size: var(--fs-lead); line-height: 1.5; max-width: 40ch; }
 @media (max-width: 899px) { .value { grid-template-columns: minmax(0, 1fr); } }

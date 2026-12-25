@@ -1,11 +1,13 @@
-/* The opening for professionals: the headline, with the dotted map standing beside it. */
-.phero { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: var(--gap-col); row-gap: var(--space-xl); align-items: end; }
-.phero__copy { display: grid; gap: var(--space-l); }
-.phero__title { font-size: clamp(3.25rem, 1rem + 8.2vw, 9.5rem); margin-right: -40%; }
-.phero__copy > .t-lead { max-width: 48ch; }
-.phero__map { width: 100%; height: auto; }
+/* The opening for professionals: the headline to both edges; the whole country stands behind the offer and leaves at the foot. */
+.phero-sec { padding-bottom: 0; overflow: clip; }
+.phero { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); column-gap: var(--gap-col); }
+/* "Clients Near You," is 6.9 em wide. */
+.phero__title { grid-column: 1 / -1; font-size: 15cqi; line-height: .88; letter-spacing: -.04em; }
+.phero__copy { display: grid; gap: var(--space-l); align-content: start; justify-items: start; padding-block: var(--space-xl) var(--space-2xl); }
+.phero__map { align-self: end; width: 100%; height: auto; margin-top: 2.4cqi; }
 @media (max-width: 899px) {
   .phero { grid-template-columns: minmax(0, 1fr); }
-  .phero__title { margin-right: 0; }
-  .phero__map { max-width: 560px; margin-inline: auto; }
+  .phero__copy { padding-block: var(--space-l) var(--space-m); }
+  .phero__map { width: 112%; margin-inline: -6%; }
 }
+@media (max-width: 559px) { .phero__copy .btn { width: 100%; } }

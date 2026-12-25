@@ -88,8 +88,8 @@ function contactItems(page) {
 /* ---------- menu ---------- */
 
 function menuHTML(page) {
-  const rows = MENU_PAGES.map(({ key, label, href }) =>
-    `<li><a class="menu__link" href="${href}"${current(key, page)}>${titleCase(label)}</a></li>`).join('');
+  const rows = MENU_PAGES.map(({ key, label, href }, i) =>
+    `<li style="--i:${i}"><a class="menu__link" href="${href}"${current(key, page)}>${titleCase(label)}</a></li>`).join('');
   return `
   <div class="menu__bar">
     <a class="brand" href="index.html" aria-label="${SITE_NAME}, home">${BRAND_MARK}<span class="brand__word">${SITE_NAME}</span></a>
@@ -147,12 +147,15 @@ export function footer({ page = document.body.dataset.page || 'home' } = {}) {
   const links = FOOTER_LINKS.map(({ key, label, href }) => `<li><a href="${href}"${current(key, page)}>${titleCase(label)}</a></li>`).join('');
   return `
   <div class="wrap site-footer">
-    <img class="site-footer__mark" src="${MARK_SRC}@3x.png" alt="" width="123" height="120" loading="lazy" decoding="async">
+    <div class="site-footer__lead">
+      <img class="site-footer__mark" src="${MARK_SRC}@3x.png" alt="" width="123" height="120" loading="lazy" decoding="async">
+      <p class="site-footer__tagline">${TAGLINE.split('. ').map((part, i, all) => `<span>${part}${i < all.length - 1 ? '.' : ''}</span>`).join(' ')}</p>
+    </div>
     <div class="site-footer__cols">
       <nav aria-label="Contact"><h2 class="site-footer__title">Contact</h2><ul class="reach-list">${contactItems(page)}</ul></nav>
       <nav aria-label="Footer"><h2 class="site-footer__title">Pages</h2><ul class="site-footer__links">${links}</ul></nav>
     </div>
-    <p class="site-footer__end"><span>${TAGLINE}</span><span>© ${new Date().getFullYear()} ${SITE_NAME}</span></p>
+    <p class="site-footer__end"><span>© ${new Date().getFullYear()} ${SITE_NAME}</span></p>
   </div>`;
 }
 

@@ -1,4 +1,7 @@
-/* The back-office team: four roles in four plain columns, their lines aligned. */
+/* The back-office team: the name across the page, then four roles in four plain columns, their lines aligned. */
+.team { container-type: inline-size; display: grid; gap: var(--space-l); }
+.team__title { font-size: 10.8cqi; line-height: .9; margin-bottom: var(--space-l); }
+@media (max-width: 759px) { .team__title { font-size: 18.4cqi; } }
 .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--gap-col); }
 .role { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-m); align-content: start; }
 .role__title { align-self: end; }

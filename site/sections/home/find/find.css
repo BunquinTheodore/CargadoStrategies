@@ -1,10 +1,9 @@
-/* The partner services, two columns of plain rows. */
-.find__body { display: grid; gap: var(--space-l); }
-.find__rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-col); }
-.find__rows > li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
-.row--plain { grid-template-columns: minmax(0, 1fr) auto; }
-@media (max-width: 759px) {
-  .find__rows { grid-template-columns: minmax(0, 1fr); }
-  .find__rows > li:nth-last-child(2) { border-bottom: 0; }
-  .find__body .btn { width: 100%; }
-}
+/* The partner services, read out as one long line; each name is a link. */
+.find { display: grid; gap: var(--space-xl); }
+.find__title { max-width: 18em; color: var(--fg-muted); }
+.find__list { display: flex; flex-wrap: wrap; gap: .06em .3em; font: 400 clamp(2.625rem, 1.2rem + 6.4vw, 7.5rem)/1.02 var(--font-display); letter-spacing: -.03em; color: var(--accent); }
+.find__list a { color: var(--fg); text-decoration: underline; text-decoration-thickness: .02em; text-underline-offset: .12em; text-decoration-color: transparent; transition: color var(--dur-hover), text-decoration-color var(--dur-hover); }
+.find__list a:is(:hover, :focus-visible) { color: var(--accent); text-decoration-color: currentColor; }
+.find__body { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-l) var(--space-xl); }
+.find__body .t-lead { max-width: 50ch; }
+@media (max-width: 559px) { .find__body p, .find__body .btn { width: 100%; } }

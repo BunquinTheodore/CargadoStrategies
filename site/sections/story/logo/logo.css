@@ -1,11 +1,10 @@
 /* The logo between the two letters it is made of, and the verse under it. */
 .logo__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34%) minmax(0, 1fr); align-items: center; column-gap: var(--gap-col); row-gap: var(--space-l); }
-.logo__grid > .eyebrow { grid-column: 1 / -1; font-family: var(--font-ui); letter-spacing: 0; }
 .logo__line { font: 400 var(--fs-d2)/1.05 var(--font-display); }
 .logo__line--w { text-align: right; }
-.logo__word { display: block; font-size: clamp(2.75rem, 5.7vw, 6rem); line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.logo__word { display: block; font-size: clamp(2.75rem, 7.4vw, 7.75rem); line-height: 1; letter-spacing: -.03em; color: var(--accent); }
 .logo__mark { width: 100%; height: auto; clip-path: inset(1%); mix-blend-mode: screen; }   /* its black backdrop and pale top edge disappear into the ink */
-.logo__verse { grid-column: 1 / -1; justify-self: center; max-width: 34em; margin-top: var(--space-l); text-align: center; }
+.logo__verse { grid-column: 1 / -1; justify-self: center; max-width: 34em; margin-top: var(--space-xl); text-align: center; }
 .logo__verse figcaption { margin-top: var(--space-m); color: var(--accent); font: 500 var(--fs-ui-min)/1.4 var(--font-ui); }
 @media (max-width: 899px) {
   .logo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

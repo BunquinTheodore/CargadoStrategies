@@ -1,6 +1,9 @@
 /* The booking form and the founder's poster (a finished picture with its own logo: shown whole, 480 px at most). */
 .book__head { display: grid; gap: var(--space-m); margin-bottom: var(--space-xl); }
-.book__head .t-mega { font-size: clamp(3.25rem, 1.1rem + 8.4vw, 9.5rem); }
+.book__head { container-type: inline-size; }
+/* "Book a Free Consultation." is 10.4 em wide: one line, both edges. */
+.book__head .t-mega { font-size: 10.2cqi; }
+@media (max-width: 899px) { .book__head .t-mega { font-size: 17cqi; } }
 .book__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--space-xl) clamp(28px, 5vw, 88px); align-items: start; }
 .book__poster img { width: 100%; height: auto; }
 /* On wide screens the last step is one page of two fieldsets: the first title names both. */
@@ -8,7 +11,7 @@
 .book__status:empty { display: none; }
 @media (max-width: 1099px) {
   .book__grid { grid-template-columns: minmax(0, 1fr); }
-  .book__poster { max-width: 400px; }
+  .book__poster { max-width: 400px; justify-self: end; }
 }
 
 /* The month calendar (book-calendar.js): seven columns, every day a full 44 px cell. */

@@ -1,10 +1,12 @@
-/* Her story: the headline and the founder (her portrait is 480 px wide, so it is never stretched). */
-.top__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: clamp(28px, 6vw, 104px); row-gap: var(--space-xl); align-items: end; }
-.top__copy { display: grid; gap: var(--space-l); align-content: space-between; align-self: stretch; }
-.top__title { font-size: clamp(2.75rem, .8rem + 4.5vw, 6rem); }
-.top__by { font-size: var(--fs-lead); }
-.top__portrait figcaption { margin-top: var(--space-m); color: var(--fg-muted); }
+/* Her story: the headline and the founder, who stands on the section's foot (her portrait is 480 px wide, so it is never stretched). */
+.story-top { padding-bottom: 0; }
+.top__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); column-gap: clamp(28px, 4vw, 72px); align-items: end; }
+.top__copy { display: grid; gap: var(--space-xl); align-content: space-between; align-self: stretch; padding-bottom: var(--space-xl); }
+.top__title { font-size: clamp(2.875rem, .6rem + 6.6vw, 7.25rem); line-height: .93; }
+.top__by { display: grid; gap: var(--space-s); max-width: 44ch; }
+.top__by p { color: var(--fg-muted); }
+.top__by .top__name { font-size: var(--fs-lead); color: var(--fg); }
 @media (max-width: 899px) {
   .top__grid { grid-template-columns: minmax(0, 1fr); }
-  .top__portrait { max-width: 440px; }
+  .top__portrait { max-width: 460px; justify-self: end; }
 }

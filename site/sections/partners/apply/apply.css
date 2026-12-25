@@ -1,4 +1,6 @@
 /* The application form (partners-form.js) on the shared sheet and steps (ui.css §4). */
+.apply { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+@media (max-width: 1099px) { .apply { grid-template-columns: minmax(0, 1fr); } .apply .aside__head { position: static; } }
 /* From 760 px a page shows two steps side by side. */
 @media (min-width: 760px) {
   .apply-form .stepper__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-col); align-items: start; }

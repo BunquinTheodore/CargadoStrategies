@@ -18,14 +18,14 @@ const NEW_TAB = 'target="_blank" rel="noopener"';
 const NEW_TAB_NOTE = '<span class="visually-hidden"> (opens in a new tab)</span>';
 
 const row = ({ href, attrs = '', title, meta, note = '' }) =>
-  `<li><a class="row reach__row" href="${href}" ${attrs}><span class="row__title">${title}</span>`
-  + `<span class="row__meta">${meta}</span><span class="row__arrow" aria-hidden="true">→</span>${note}</a></li>`;
+  `<li><a class="reach__way" href="${href}" ${attrs}><span class="reach__name">${title}</span>`
+  + `<span class="reach__value">${meta}</span>${note}</a></li>`;
 
-/** #reach: the same four ways in as the footer, as rows. */
+/** #reach: the same four ways in as the footer, set large. */
 function fillReach() {
   const email = CONTACT_EMAIL
     ? row({ href: `mailto:${escapeHtml(CONTACT_EMAIL)}`, title: 'Email', meta: escapeHtml(CONTACT_EMAIL) })
-    : `<li><p class="row reach__row"><span class="row__title">Email</span><span class="row__meta ph">${escapeHtml(CONTACT_EMAIL_LABEL)}</span></p></li>`;
+    : `<li><p class="reach__way"><span class="reach__name">Email</span><span class="reach__value ph">${escapeHtml(CONTACT_EMAIL_LABEL)}</span></p></li>`;
   const maps = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ADDRESS_LINE)}`;
   const rows = [
     row({ href: pageLink(PAGE), attrs: `${NEW_TAB} data-wa-sheet data-context="${PAGE}"`, title: 'WhatsApp', meta: `<span class="num">${PHONE.display}</span>`, note: NEW_TAB_NOTE }),

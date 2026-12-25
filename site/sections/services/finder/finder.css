@@ -1,12 +1,14 @@
-/* The concierge: a service, a city and one button, on the text column. */
-.concierge { display: grid; gap: var(--space-m); }
+/* The partners: the question across the page, one line to answer it, then the fine print. */
+.near { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.near__title { font-size: 9.5cqi; line-height: .92; }
 .concierge[hidden] { display: none; }
-.concierge__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m) var(--gap-col); }
-.concierge__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); }
-.finder__action { display: grid; gap: var(--space-s); justify-items: start; }
-@media (max-width: 759px) {
-  .concierge__fields { grid-template-columns: minmax(0, 1fr); }
-  .concierge__go { width: 100%; }
+.concierge__fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-m) var(--gap-col); align-items: end; }
+.concierge :is(.input, .select, .btn) { min-height: 60px; }
+.finder__action { display: grid; grid-template-columns: auto minmax(0, 62ch); justify-content: space-between; align-items: start; gap: var(--space-s) var(--space-xl); }
+@media (max-width: 899px) {
+  .near__title { font-size: 14.8cqi; }
+  .near { gap: var(--space-l); }
+  .concierge__fields, .finder__action { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The partner finder: controls, map and results side by side; tabs below 1024 px (widget/finder.js). */

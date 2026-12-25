@@ -1,4 +1,7 @@
-/* The page opening above the register (the register itself is ui.css §2). */
-.reg-top { display: grid; gap: var(--space-l); margin-bottom: var(--space-xl); }
-.reg-top__text { display: grid; gap: var(--space-s); }
+/* The page opening: the headline across the page, the legend at its foot; the register follows (ui.css §2). */
+.reg-top { container-type: inline-size; display: grid; gap: var(--space-l); margin-bottom: var(--space-xl); }
+.reg-top .t-mega { font-size: min(12.4cqi, 11rem); }
+.reg-top__text { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-s) var(--space-xl); }
+.reg-top__text .t-lead { max-width: 52ch; }
 .services__legend strong { color: var(--accent); }
+@media (max-width: 899px) { .reg-top .t-mega { font-size: 15.4cqi; } }

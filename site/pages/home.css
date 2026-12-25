@@ -1,6 +1,7 @@
 /* Home (index.html): one file per section, top to bottom. */
 @import "../sections/home/hero/hero.css";
 @import "../sections/home/one-message/one-message.css";
+@import "../sections/home/situations/situations.css";
 @import "../sections/home/founder/founder.css";
 @import "../sections/home/find/find.css";
 @import "../sections/home/faq/faq.css";

@@ -1,4 +1,14 @@
-/* The arrangement in three lines. */
-.how__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-col); row-gap: 8px; align-items: baseline; padding-block: clamp(20px, 2.2vw, 36px); }
-.how__row > p { font-size: var(--fs-lead); line-height: 1.5; color: var(--fg-muted); max-width: 46ch; }
-@media (max-width: 899px) { .how__row { grid-template-columns: minmax(0, 1fr); } }
+/* The arrangement in three steps, each one starting lower than the last. */
+.how { display: grid; gap: var(--space-xl); }
+.how__title { max-width: 9em; }
+.how__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 4.4vw, 80px); }
+.how__step { display: grid; gap: var(--space-m); align-content: start; }
+.how__step:nth-child(2) { margin-top: clamp(40px, 6vw, 104px); }
+.how__step:nth-child(3) { margin-top: clamp(80px, 12vw, 208px); }
+.how__name { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); line-height: 1; letter-spacing: -.025em; }
+.how__step > p { font-size: var(--fs-lead); line-height: 1.5; color: var(--fg-muted); max-width: 34ch; }
+@media (max-width: 899px) {
+  .how__steps { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .how__step:nth-child(n) { margin-top: 0; }
+  .how__step { gap: var(--space-s); }
+}

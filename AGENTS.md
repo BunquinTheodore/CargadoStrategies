@@ -50,7 +50,7 @@ plan/ docs/             history and specs. The film rules, scenes and engine in 
 
 1. **Markup.** The marker `<!-- @section home/hero -->` is replaced by the exact bytes of `site/sections/home/hero/hero.html` (no trailing newline). **Never open a site/*.html file directly in a browser and never serve site/ with python**: you would get the bare markers.
 2. **Attributes** on `<section class="sec">`: `id` (the deep link), `data-field` (ink|bone|gold), optional `data-alias` (older deep links that land here), `data-open` (`dialog-id:*`: an alias opens that dialog), `data-flush` (no top padding: it carries on from the section above in the same field).
-3. **Layout.** `.wrap` sets the page width. `.split` is the shared label column: an `.eyebrow` in the narrow column, everything else in the wide one; `.split__wide` spans both. Rows and tables are in `core/design/ui.css`.
+3. **Layout.** `.wrap` sets the page width; `--edge` is the same edge as padding on a full-width part, for photos and maps that run off one side. `.aside` keeps a heading beside a list or form (`.split` does this on Legal only). Large titles size in `cqi` so they reach the page edges: check 360 px after changing their words. Sections carry no eyebrow above the title; "Ours · …" closes a service section. Rows and tables are in `core/design/ui.css`.
 4. **Behaviour.** `class X extends Section { static id = '<section id>'; mount() {} }`, listed in `mountSections([...], ctx)` in `pages/<page>.js`. Sections never import another section's folder; cross-section needs go through `ctx`.
 
 **Add a page:** copy an existing shell's `<head>` exactly (build.mjs recognises those tags), add `pages/<page>.js|css`, and add the page to `PAGES` in `build.mjs` and in `tools/lib/cdp.mjs`.

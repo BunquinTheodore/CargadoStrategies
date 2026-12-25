@@ -1,2 +1,3 @@
-/* The last word. */
+/* The last word. The first sentence stays on one line, down to 360 px. */
 .close__title { max-width: 13em; }
+@media (max-width: 559px) { .close__title { font-size: min(2.75rem, 11.4vw); } }

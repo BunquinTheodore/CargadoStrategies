@@ -1,23 +1,48 @@
-/* The opening: the headline runs the full width of the page, the map of Canada stands in its corner. */
-.hero { padding-block: clamp(28px, 4.5vw, 72px) var(--space-xl); overflow: clip; }
-.hero__wrap { position: relative; }
-.hero__grid { container-type: inline-size; display: grid; row-gap: var(--space-l); justify-items: start; }
+/* The opening: the headline runs the full width, the message sits beside its second line,
+   and the south of Canada is the horizon under both. */
+.hero { padding-block: clamp(24px, 2.8vw, 44px) 0; overflow: clip; background-image: none; }
+.hero__grid { container-type: inline-size; display: grid; }
 /* "The Right Professional," is 8.8 em wide, so at 11.3 % of the column it reaches both edges. */
 .hero__title { width: 100%; font-size: 11.3cqi; line-height: .92; letter-spacing: -.03em; text-wrap: nowrap; }
 .hero__line { display: block; }
-.hero__lead { width: min(46%, 40rem); max-width: none; margin-top: var(--space-s); }
-.hero__action { display: grid; gap: var(--space-m); justify-items: start; }
-.hero__action .fineprint { max-width: 46ch; }
+.hero__side { display: grid; gap: var(--space-m); justify-items: start; justify-self: end; width: 47%; margin-top: -8.2cqi; }
+.hero__side .t-lead { max-width: 46ch; }
+.hero__side .fineprint { text-wrap: balance; }
 .hero__proof { display: flex; flex-wrap: wrap; gap: 4px var(--space-l); font-size: var(--fs-note); }
 .hero__proof:not(:has([data-when-on])) { display: none; }
-.hero__map { position: absolute; right: var(--page-pad); bottom: 0; width: min(41%, 620px); height: auto; }
+
+.horizon { overflow: clip; margin-top: 0; background: linear-gradient(to top, var(--navy-deep), transparent 70%); }
+.horizon__map { position: relative; }
+.horizon__map img { width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+.horizon__city { position: absolute; left: var(--x); top: var(--y); }
+.horizon__city a {
+  position: absolute; display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: 14px;
+  font: 500 clamp(.9375rem, .8rem + .35vw, 1.1875rem)/1 var(--font-ui); white-space: nowrap; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: .36em; text-decoration-color: transparent; text-shadow: 0 0 8px var(--c-black), 0 0 3px var(--c-black);
+  transition: color var(--dur-hover), text-decoration-color var(--dur-hover);
+}
+.horizon__city--right a { left: 0; transform: translateY(-50%); }
+.horizon__city--left a { right: 0; transform: translateY(-50%); }
+.horizon__city--below a { top: 2px; left: 0; transform: translateX(-50%); }
+.horizon__city a:is(:hover, :focus-visible) { color: var(--c-gold); text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The one authored moment: the country comes up out of the dark from Winnipeg outwards. */
+  .horizon__map img { animation: horizon 1.3s .15s var(--ease-out) both; }
+  .horizon__cities { animation: appear .6s .8s var(--ease-out) both; }
+}
+@keyframes horizon { from { clip-path: inset(0 60% 0 40%); opacity: 0; } to { clip-path: inset(0); } }
+@keyframes appear { from { opacity: 0; } }
 @media (max-width: 899px) {
-  .hero { padding-top: clamp(24px, 6vw, 56px); }
   /* One part to a line: "Professional," is 4.8 em wide. */
   .hero__title { font-size: 20.4cqi; line-height: .9; }
   .hero__part { display: block; }
-  .hero__lead { width: auto; max-width: 34rem; }
-  .hero__map { position: static; width: min(100%, 560px); margin: var(--space-xl) auto 0; }
-  .hero__action, .hero__action .btn { width: 100%; }
+  .hero__side { width: 100%; margin-top: var(--space-m); }
+  .hero__side .t-lead { max-width: 36rem; }
+  .horizon { margin-top: var(--space-s); }
 }
-@media (min-width: 560px) and (max-width: 899px) { .hero__action .btn { width: auto; } }
+@media (max-width: 559px) {
+  .hero__side .btn { width: 100%; }
+  /* Closer in, from the Rockies to Toronto. */
+  .horizon__map { width: 170%; margin-left: -21%; }
+  .horizon__city--wide { display: none; }
+}

@@ -1,3 +1,9 @@
-/* The founding offer: the one gold section of this page. */
-.founding__title { font-size: clamp(3rem, 1.2rem + 7.2vw, 8.25rem); }
-.founding__terms { max-width: 46ch; }
+/* The founding offer: the one gold section of this page, said across all of it. */
+.founding { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-l) var(--space-xl); align-items: end; }
+.founding > * { grid-column: 1 / -1; }
+.founding__title { font-size: 12.8cqi; line-height: .9; margin-bottom: var(--space-l); }
+.founding__line { display: block; }
+.founding > .founding__terms { grid-column: 1; max-width: 52ch; }
+.founding > p:last-child { grid-column: 2; }
+@media (max-width: 899px) { .founding__title { font-size: 17.4cqi; } .founding > *, .founding > .founding__terms, .founding > p:last-child { grid-column: 1 / -1; } }
+@media (max-width: 559px) { .founding > p:last-child, .founding .btn { width: 100%; } }

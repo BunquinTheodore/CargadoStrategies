@@ -1,7 +1,12 @@
-/* The other ways in, as a ledger; long values wrap instead of overflowing. */
-.reach__row { grid-template-columns: var(--label-col); column-gap: var(--gap-col); }
-.reach__row .row__arrow { grid-area: 1 / 2; justify-self: end; }
-.reach__row .row__meta { font-size: var(--fs-lead); overflow-wrap: anywhere; }
-@media (max-width: 1099px) {
-  .reach__row { grid-template-columns: minmax(0, 1fr) auto; }
+/* The other ways in: the number, the address and the names themselves, set large enough to be the design. */
+.reach { display: grid; gap: var(--space-xl); }
+.reach__title { max-width: 13em; }
+.reach__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4.6vw, 76px) var(--gap-col); }
+.reach__way { display: grid; gap: 6px; align-content: start; color: var(--fg); text-decoration: none; }
+.reach__name { font: 500 var(--fs-note)/1.4 var(--font-ui); color: var(--fg-muted); }
+.reach__value {
+  font: 400 clamp(1.5rem, .6rem + 2.5vw, 3.25rem)/1.12 var(--font-display); letter-spacing: -.02em; font-variant-numeric: lining-nums; overflow-wrap: anywhere;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; text-decoration-color: transparent; transition: color var(--dur-hover), text-decoration-color var(--dur-hover);
 }
+a.reach__way:is(:hover, :focus-visible) .reach__value { color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 999px) { .reach__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-l); } .reach__way { min-height: var(--tap-min); } }

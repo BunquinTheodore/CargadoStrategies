@@ -1,15 +1,22 @@
-/* Three own services side by side: the same five lines in each, aligned across. */
-.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: var(--gap-col); }
-.door { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-s); align-content: start; justify-items: start; }
-.door__title { font-size: clamp(2.75rem, 1.4rem + 3.7vw, 5rem); line-height: 1; margin-bottom: var(--space-s); }
+/* Three own services as three bands: the verb, a photo printed into the gold, the question and its offer. */
+.doors__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-s) var(--space-xl); margin-bottom: var(--space-xl); }
+.doors__head h2 { max-width: 13em; }
+.doors__tag { font: 500 var(--fs-note)/1.4 var(--font-ui); }
+.doors { display: grid; row-gap: clamp(40px, 4.4vw, 72px); }
+.door { display: grid; grid-template-columns: minmax(0, 6.4fr) minmax(0, 2.6fr) minmax(0, 4.2fr); column-gap: var(--gap-col); align-items: center; }
+.door__title { margin-left: -.03em; font-size: clamp(4.5rem, 12.4vw, 12rem); line-height: .8; letter-spacing: -.045em; }
+.door__photo { aspect-ratio: 4 / 5; overflow: hidden; }
+/* Black ink on gold paper. */
+.door__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+.door__text { display: grid; gap: var(--space-s); justify-items: start; }
 .door__offer { font: 600 var(--fs-body)/1.45 var(--font-body); }
-.door__cta { grid-row: 5; margin-top: var(--space-s); }
-.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--gap-col); }
+.door__cta { margin-top: var(--space-s); }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--gap-col); margin-top: var(--space-xl); }
 .quotes figcaption { margin-top: var(--space-s); font-size: var(--fs-note); }
-@media (max-width: 1099px) {
-  .doors { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-xl); margin-top: var(--space-m); }
-  .door { grid-row: auto; grid-template-rows: none; }
-  .door__cta { grid-row: auto; }
+@media (max-width: 899px) {
+  .door { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--space-l) + .5vw); }
+  .door__title { font-size: clamp(4.5rem, 23vw, 11rem); }
+  .door__photo { display: none; }
   .quotes { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 559px) { .door__cta { width: 100%; } }

@@ -1,3 +1,19 @@
-/* The last word, then the two other doors. */
-.closing__title { max-width: 11em; }
-.closing__rows { width: 100%; margin-top: var(--space-l); }
+/* The last word, each line stepping closer; then the action and the two other doors on one line. */
+.closing { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-col); row-gap: var(--space-xl); align-items: end; }
+.closing__title { grid-column: 1 / -1; }
+.closing__line { display: block; }
+.closing__line:nth-child(2) { margin-left: .9em; }
+.closing__line:nth-child(3) { margin-left: 1.8em; }
+.closing > p { grid-column: span 5; }
+.closing__rows { grid-column: span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-col); }
+.closing__door { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-m); align-items: baseline; color: var(--fg); text-decoration: none; }
+.closing__door .row__meta { grid-column: 1; }
+.closing__door .row__arrow { grid-area: 1 / 2; }
+.closing__door:is(:hover, :focus-visible) .row__title { color: var(--accent); }
+.closing__door:is(:hover, :focus-visible) .row__arrow { transform: translateX(5px); }
+@media (max-width: 899px) {
+  .closing > *, .closing > p { grid-column: 1 / -1; }
+  .closing__line:nth-child(n) { margin-left: 0; }
+}
+@media (max-width: 759px) { .closing__title { font-size: 12.6vw; line-height: .98; } }
+@media (max-width: 559px) { .closing > p .btn { width: 100%; } .closing__rows { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-l); } }
