@@ -1,8 +1,16 @@
-/* 4. H3 · Situations: the head top-left, four quote rows full width, the link under them ----- */
-#situations .scene__pan { justify-content: center; gap: var(--space-l); }
-.sit__head { max-width: 34%; }
-.sit__rows .row { min-height: min(var(--row-pitch), 15cqh); }
-/* each tag takes its own width (not 30ch), flush to the arrow, so every quote keeps one line on wide screens */
-.sit__rows .row:where(a) { grid-template-columns: auto minmax(0, 1fr) max-content auto; }
-.sit__rows .row__title { font-size: min(var(--fs-quote), 5.2cqh, 2.875rem); }   /* row 03 keeps one line at 1920 */
-.sit__more { margin: 0; width: fit-content; }
+/* Four voices, set as large as speech: two columns, the second one starting lower. */
+.sits { display: grid; gap: var(--space-xl); }
+.sits__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 104px) clamp(32px, 7vw, 120px); }
+.sits__list > li:nth-child(even) { transform: translateY(clamp(48px, 7vw, 120px)); }
+.sits__all { margin-top: clamp(0px, 2vw, 32px); }
+.sit { display: grid; gap: var(--space-m); height: 100%; align-content: start; color: var(--fg); text-decoration: none; }
+.sit__quote { font: 400 clamp(2.125rem, 1.1rem + 3.5vw, 4.5rem)/1 var(--font-display); letter-spacing: -.025em; text-indent: -.42em; text-wrap: balance; transition: color var(--dur-hover); }
+.sit__meta { display: flex; align-items: center; gap: .7em; min-height: var(--tap-min); font: 500 var(--fs-note)/1.4 var(--font-ui); color: var(--fg-muted); }
+.sit:is(:hover, :focus-visible) .sit__quote { color: var(--accent); }
+.sit:is(:hover, :focus-visible) .sit__meta { color: var(--fg); }
+.sit:is(:hover, :focus-visible) .btn__arrow { transform: translateX(6px); }
+@media (max-width: 759px) {
+  .sits__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-l); }
+  .sits__list > li:nth-child(even) { transform: none; }
+  .sit { gap: 6px; }
+}

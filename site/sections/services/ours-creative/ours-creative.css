@@ -1,8 +1,0 @@
-/* 6b. #ours-creative · R: Graphics (owner, 2026-11-01: Virtual Assistant moved to the back-office scene):
-   the description, its four kinds of work as hairline rows (.own__row, ours-contractor.css), the CTA */
-#ours-creative :is(.scene__pan, html.rm .scene__inner) { justify-content: center; gap: var(--space-l); }
-#ours-creative .own__rows { max-width: 58%; }
-@media (max-width: 759px) {
-  #ours-creative :is(.scene__pan, html.rm .scene__inner) { gap: var(--space-m); }
-  #ours-creative .own__rows { max-width: none; }
-}

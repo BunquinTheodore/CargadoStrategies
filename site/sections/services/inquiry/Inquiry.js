@@ -1,5 +1,5 @@
 /**
- * S7 inquiry (#inquiry): the 3-step stepper on paper (services-inquiry.js).
+ * #inquiry: the 3-step form (services-inquiry.js).
  * Every link that names a category (a[data-inquiry-category], but not the
  * profile dialog's own button, which goes through inquireAbout) preselects it.
  */
@@ -10,7 +10,7 @@ export class Inquiry extends Section {
   static id = 'inquiry';
 
   mount() {
-    this.form = initInquiry({ panel: this.el.querySelector('#inquiry-panel'), film: this.film, sound: this.ctx.sound });
+    this.form = initInquiry({ panel: this.el.querySelector('#inquiry-panel') });
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[data-inquiry-category]:not([data-profile-inquiry])');
       if (link) this.form.setCategory(link.dataset.inquiryCategory);

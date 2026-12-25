@@ -1,15 +1,14 @@
-/* 3. P2 · How: the head top-left, three hairline rows, the notice under them ---------------- */
-#how .scene__pan { justify-content: center; gap: var(--space-l); }
-.how__head { max-width: 62%; }
-.how__title { font-size: min(var(--fs-d1), 8.5cqh); }
-/* Static index rows (C11 without the link): numeral · Times d2 title · Manrope meta. */
-.prows { display: grid; }
-.prow {
-  display: grid; grid-template-columns: 3ch minmax(0, 1fr) minmax(0, 1.15fr); column-gap: var(--gap-col);
-  align-items: baseline; min-height: min(var(--row-pitch), 14cqh); padding: var(--space-xs) 24px;
-  border-top: 1px solid var(--line); align-content: center;
+/* The arrangement in three steps, each one starting lower than the last. */
+.how { display: grid; gap: var(--space-xl); }
+.how__title { max-width: 9em; }
+.how__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 4.4vw, 80px); }
+.how__step { display: grid; gap: var(--space-m); align-content: start; }
+.how__step:nth-child(2) { margin-top: clamp(40px, 6vw, 104px); }
+.how__step:nth-child(3) { margin-top: clamp(80px, 12vw, 208px); }
+.how__name { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); line-height: 1; letter-spacing: -.025em; }
+.how__step > p { font-size: var(--fs-lead); line-height: 1.5; color: var(--fg-muted); max-width: 34ch; }
+@media (max-width: 899px) {
+  .how__steps { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .how__step:nth-child(n) { margin-top: 0; }
+  .how__step { gap: var(--space-s); }
 }
-.prow:last-child { border-bottom: 1px solid var(--line); }
-.prow__num { font-size: var(--fs-row-num); }
-.prow__title { margin: 0; font: 400 var(--fs-d2)/var(--lh-d2) var(--font-display); letter-spacing: var(--track-display); }
-.prow__meta { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body, 1.5); color: var(--fg-muted); max-width: 46ch; }

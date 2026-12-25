@@ -1,5 +1,5 @@
 /**
- * account.html: an app page (v2 §8), not a scroll film: no boot(), engine or splash.
+ * account.html: an app page: its own header and entry, no boot().
  * The page logic is in sections/app/account/account-page.js; Firebase loads only when needed.
  */
 import { initAccount } from '../sections/app/account/account-page.js';

@@ -76,14 +76,14 @@ export function partnerQuestionMessage() {
   );
 }
 
-/** Sheet contexts that are scenes of a page, not pages: the message names the page. */
+/** Sheet contexts that are sections of a page, not pages: the message names the page. */
 const CONTEXT_PAGE = { founder: 'home', network: 'home' };
 
 /**
  * Message for the WhatsApp sheet (C22) and the concierge (C40).
  * `need` is a CATEGORIES slug or 'not-sure' (empty: the visitor skipped it).
  * `context` is where the sheet was opened: a PAGE_NAMES key, or 'founder' /
- * 'network' (Home scenes). From the founder's doors the message asks about
+ * 'network' (Home sections). From the founder's doors the message asks about
  * her own service instead of asking for an introduction.
  */
 export function buildIntro({ need = '', city = '', context = '' } = {}) {

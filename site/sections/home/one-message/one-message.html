@@ -1,20 +1,24 @@
-<section class="scene" id="one-message" data-alias="compare how-it-works video" data-field="bone" data-archetype="M"
-               data-iris="stop" data-title="How It Works" aria-labelledby="one-title">
-        <div class="scene__inner">
-          <div class="one__head" data-group="head">
-            <p class="eyebrow">How It Works</p>
-            <ul class="strike one__strike">
-              <li class="is-struck"><s>Searching “Broker Near Me”</s></li>
-              <li class="is-struck phone-hide"><s>Calling Five Offices</s></li>
-              <li class="is-struck"><s>Waiting for Call-Backs</s></li>
-              <li class="is-struck"><s>Guessing Who to Trust</s></li>
-            </ul>
-          </div>
-          <h2 id="one-title" class="t-mega one__title" data-group="body" data-reveal="words">One <em>Message</em><span class="visually-hidden">.</span><span class="stop" aria-hidden="true"></span></h2>
-          <ol class="steps one__steps" data-group="action" data-reveal="stagger" data-delay="0.2">
-            <li><span class="steps__n num-outline" aria-hidden="true">1</span><span class="steps__when">Now</span><span class="steps__what">You send one message</span></li>
-            <li><span class="steps__n num-outline" aria-hidden="true">2</span><span class="steps__when">Within 24h</span><span class="steps__what">Cargado Strategies introduces someone close to you</span></li>
-            <li><span class="steps__n num-outline" aria-hidden="true">3</span><span class="steps__when">Day 3</span><span class="steps__what">Cargado Strategies checks in</span></li>
-          </ol>
-        </div>
-      </section>
+<section class="sec" id="one-message" data-alias="compare how-it-works video" data-field="ink" aria-labelledby="one-title">
+  <div class="wrap one">
+    <ul class="one__strike">
+      <li><s>Searching “Broker Near Me”</s></li>
+      <li><s>Calling Five Offices</s></li>
+      <li><s>Waiting for Call-Backs</s></li>
+      <li><s>Guessing Who to Trust</s></li>
+    </ul>
+    <h2 id="one-title" class="one__title">One Message.</h2>
+    <!-- The message itself: the two blanks fill the WhatsApp sheet (OneMessage.js). -->
+    <form class="compose" id="compose" action="services.html#finder" novalidate>
+      <p class="compose__line">
+        <span class="compose__part"><label for="compose-need">I need help with</label> <select class="compose__field" id="compose-need" name="need"><option value="">choose a service</option></select></span>
+        <span class="compose__part"><label for="compose-city">near</label> <input class="compose__field" id="compose-city" name="city" type="text" size="9" autocomplete="address-level2" maxlength="60" placeholder="your city"><span aria-hidden="true">.</span></span>
+      </p>
+      <button type="submit" class="btn btn--primary">Write My Message <span class="btn__arrow" aria-hidden="true">→</span></button>
+    </form>
+    <ol class="one__steps" data-rise>
+      <li class="one__step"><span class="one__when">Now</span><span class="one__what">You send one message</span></li>
+      <li class="one__step"><span class="one__when">Within 24h</span><span class="one__what">Cargado Strategies introduces someone close to you</span></li>
+      <li class="one__step"><span class="one__when">Day 3</span><span class="one__what">Cargado Strategies checks in</span></li>
+    </ol>
+  </div>
+</section>

@@ -1,60 +1,35 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FOUNDER_PHOTOS, ORBIT_GROUPS } from '../site/assets/js/config.js';
 
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
 const read = (path) => readFileSync(SITE + path, 'utf8');
-const WORD_BUDGET = 60;
 
 const orbitHtml = () => read('sections/home/orbit/orbit.html');
-const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 
-test('home orbit partial is one ink stage scene with no trailing newline', () => {
+test('the Home register lists one row per ORBIT_GROUPS entry, in order, with its link and its line', () => {
   const html = orbitHtml();
-  const open = html.match(/^<section [^>]*>/)?.[0];
-  assert.ok(open, 'starts with the <section>');
-  assert.equal(attr(open, 'id'), 'orbit');
-  assert.equal(attr(open, 'data-field'), 'ink');
-  assert.equal(attr(open, 'data-archetype'), 'stage');
-  assert.ok(attr(open, 'data-title'));
-  assert.ok(html.endsWith('</section>'), 'no trailing newline');
-});
-
-test('home orbit renders one static node per ORBIT_GROUPS entry, in order', () => {
-  const nodes = [...orbitHtml().matchAll(/<a class="orbit__node" href="([^"]+)" data-slug="([^"]+)"><span class="orbit__label">([^<]+)<\/span><\/a>/g)];
+  assert.match(html, /^<section class="sec[^"]*" id="orbit" /);
+  const rows = [...html.matchAll(/<li class="reg__row" data-slug="([^"]+)">[\s\S]*?<a class="reg__name" href="([^"]+)">([^<]+)<\/a>/g)];
   assert.deepEqual(
-    nodes.map(([, href, slug, name]) => ({ href, slug, name })),
+    rows.map(([, slug, href, name]) => ({ href, slug, name })),
     ORBIT_GROUPS.map(({ href, slug, name }) => ({ href, slug, name })),
   );
+  assert.equal((html.match(/class="reg__line"/g) || []).length, ORBIT_GROUPS.length);
 });
 
-test('home orbit centre shows the header logo image, decorative', () => {
+test('every preview circle is a named button that controls its own row', () => {
   const html = orbitHtml();
-  assert.match(html, /<div class="orbit__centre"><div class="mark mark--logo" aria-hidden="true"><img class="mark__logo" src="assets\/img\/brand\/logo-full-orbit\.webp" alt=""/);
-  assert.ok(existsSync(fileURLToPath(new URL('../site/assets/img/brand/logo-full-orbit.webp', import.meta.url))));
-});
-
-test('home orbit stays within the word and group budgets', () => {
-  const html = orbitHtml();
-  const text = html.replace(/<span class="visually-hidden">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, ' ');
-  const words = text.split(/\s+/).filter((w) => /\p{L}|\p{N}/u.test(w));
-  assert.ok(words.length <= WORD_BUDGET, `${words.length} words`);
-  assert.ok((html.match(/data-group="/g) || []).length <= 3);
+  const buttons = [...html.matchAll(/<button class="reg__dot" type="button" aria-expanded="false" aria-controls="([^"]+)"><span class="visually-hidden">Preview ([^<]+)<\/span>/g)];
+  assert.deepEqual(buttons.map(([, , name]) => name), ORBIT_GROUPS.map(({ name }) => name));
+  buttons.forEach(([, id]) => assert.ok(html.includes(`id="${id}"`), id));
 });
 
 test('the Home shell puts the orbit right after the hero', () => {
   const markers = [...read('index.html').matchAll(/<!-- @section (home\/[\w-]+) -->/g)].map((m) => m[1]);
   assert.equal(markers[markers.indexOf('home/hero') + 1], 'home/orbit');
-});
-
-test('home.css imports the shared orbit CSS before the scene CSS and the bands', () => {
-  const imports = [...read('pages/home.css').matchAll(/@import "([^"]+)";/g)].map((m) => m[1]);
-  const core = imports.indexOf('../core/design/orbit.css');
-  const scene = imports.indexOf('../sections/home/orbit/orbit.css');
-  assert.ok(core >= 0 && scene > core, 'core orbit.css first');
-  assert.ok(scene < imports.indexOf('../sections/home/_bands.css'), 'before the bands');
 });
 
 test('every founder photo slot names a photo that exists (cream on the Story portrait only)', () => {

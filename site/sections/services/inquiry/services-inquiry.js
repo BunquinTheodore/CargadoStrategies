@@ -1,6 +1,6 @@
 /**
  * The inquiry form (DIRECTION §7.2 S7; FR07, FR08; R4 services.md §9): a
- * 3-step stepper (ui-stepper.js) on the scene's paper.
+ * 3-step stepper (ui-stepper.js) in the section's form sheet.
  *   1 Service and City · 2 Your Details · 3 Message and Send
  * From 760 px wide each step is one data-page; phones take the same fields in
  * five shorter steps (R4 partners `pageWhen`), so no step outgrows the screen.
@@ -18,6 +18,7 @@ import { CONTACT_EMAIL, INSURANCE_INQUIRY_URL, SITE_NAME } from '../../../assets
 import { escapeHtml } from '../../../core/chrome/chrome.js';
 import { waLink } from '../../../core/chrome/whatsapp.js';
 import { createStepper } from '../../../core/ui/ui-stepper.js';
+import { focusInView } from '../../../core/ui/ui-focus.js';
 import { OURS, PARTNER_ONLY, insuranceLink } from '../services-data.js';
 import { titleCase } from '../../../core/lib/text-case.js';
 import { sendInquiry } from '../../../core/lib/send-inquiry.js';
@@ -151,13 +152,12 @@ function successMarkup(name, link) {
 }
 
 /**
- * Wire the stepper in `panel` (#inquiry-panel). `sound(name)` plays an sfx voice.
+ * Wire the stepper in `panel` (#inquiry-panel).
  * Returns { setCategory(slug), prefill({ category, city }), stepper }.
  */
-export function initInquiry({ panel, film, sound }) {
+export function initInquiry({ panel }) {
   const form = panel.querySelector('#inquiry-form');
   const success = panel.querySelector('#inquiry-success');
-  const scene = panel.closest('.scene');
   form.elements.category.innerHTML = categoryOptions();
   const updateRedirect = wireRedirect(form.elements.category);
 
@@ -182,17 +182,14 @@ export function initInquiry({ panel, film, sound }) {
     success.innerHTML = successMarkup(name, link);
     form.hidden = true;
     success.hidden = false;
-    success.focus({ preventScroll: true });
+    focusInView(success, { afterLayout: true });
   }
 
   const stepper = createStepper(form, {
     pageWhen: PAGE_QUERY,
     validateUnit,
-    film,
-    sound,
     countText: ({ unit, total, name }) => STEP_TITLE(unit, total, name),
-    onStep: ({ unit, mode }) => {
-      scene.dataset.step = String(unit + 1);
+    onStep: ({ mode }) => {
       form.dataset.mode = mode;
     },
     onSubmit: () => {
@@ -204,7 +201,6 @@ export function initInquiry({ panel, film, sound }) {
       return showSuccess(data.name, link);
     },
   });
-  scene.dataset.step = '1';
   form.dataset.mode = stepper.mode;
 
   success.addEventListener('click', (event) => {
@@ -225,7 +221,7 @@ export function initInquiry({ panel, film, sound }) {
       updateRedirect();
       if (stepper.unit !== 0) stepper.go(0, { focus: false });
     },
-    /** Service and city given elsewhere (the S6 concierge): with both set, step 1 is done, so open on step 2. */
+    /** Service and city given elsewhere (the concierge): with both set, step 1 is done, so open on step 2. */
     prefill({ category = '', city = '' }) {
       if (category && form.elements.category.querySelector(`option[value="${category}"]`)) form.elements.category.value = category;
       updateRedirect();

@@ -1,40 +1,25 @@
 /**
- * Focus helper (R4 shared.md §6.6, api.md §17.6).
+ * Focus helper: move focus to an element and scroll only when it is not
+ * comfortably on screen (under the sticky header or below the fold).
  *
- *   focusInScene(el, { film, afterLayout })
+ *   focusInView(el, { afterLayout })
  *
- * Cut mode: focus without scrolling; the engine's focusin handler cuts to the
- * element's scene (cause 'focus'). Touch-cut and flow mode: focus without
- * scrolling, then scroll the element's *scene* into place if it is not the
- * snapped one. Never scrolls an inner element (partners §4). `afterLayout`
- * waits one frame (two in Safari) so freshly shown content has a box.
- * Returns a promise that resolves once focus has moved.
+ * `afterLayout` waits one frame so freshly shown content has a box.
  */
+const TOP_ROOM_PX = 24;
 
-const SNAP_TOLERANCE_PX = 1;
-const isSafari = () => /^((?!chrome|chromium|android).)*safari/i.test(navigator.userAgent);
-const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
+const nextFrame = () => new Promise((resolve) => { requestAnimationFrame(() => resolve()); });
 
-/** True when the film plays cuts in a fixed stage (no document scroll to fix). */
-function isCutMode(film) {
-  if (film && typeof film.mode === 'string') return film.mode === 'cut';
-  return document.documentElement.classList.contains('film');
+function isComfortable(el) {
+  const { top, bottom } = el.getBoundingClientRect();
+  const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+  return top >= header + TOP_ROOM_PX && bottom <= window.innerHeight * 0.85;
 }
 
-function focusNow(el, film) {
-  el.focus({ preventScroll: true });
-  if (isCutMode(film)) return;
-  const scene = el.closest('section.scene');
-  if (!scene) return;
-  if (Math.abs(scene.getBoundingClientRect().top) > SNAP_TOLERANCE_PX) scene.scrollIntoView({ block: 'start' });
-}
-
-export async function focusInScene(el, { film, afterLayout = false } = {}) {
-  if (!el || typeof el.focus !== 'function') return;
-  if (afterLayout) {
-    await nextFrame();
-    if (isSafari()) await nextFrame();
-  }
+export async function focusInView(el, { afterLayout = false } = {}) {
+  if (typeof el?.focus !== 'function') return;
+  if (afterLayout) await nextFrame();
   if (!el.isConnected) return;
-  focusNow(el, film);
+  el.focus({ preventScroll: true });
+  if (!isComfortable(el)) el.scrollIntoView({ block: 'start' });
 }

@@ -8,7 +8,7 @@
  * - Configured: "Log In" shows at once, without the SDK.
  * - Only when localStorage holds Firebase's auth-persistence key (firebase:authUser:*)
  *   does it import core/account/auth.js after idle, then reads "Dashboard" and links to the
- *   right dashboard (owner, 2026-10-26: no name in the header). Signed-out visitors never load Firebase on film pages.
+ *   right dashboard (owner, 2026-10-26: no name in the header). Signed-out visitors never load Firebase on public pages.
  * - Any failure (blocked storage, SDK offline, provider not set up) keeps "Log In", silently.
  */
 import { isFirebaseConfigured } from '../../assets/js/config.js';

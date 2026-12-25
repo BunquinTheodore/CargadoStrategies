@@ -17,6 +17,7 @@ import { pageLink } from '../../../core/chrome/whatsapp.js';
 import { titleCase } from '../../../core/lib/text-case.js';
 import { bookableDays, openSlots } from '../../../core/lib/slots.js';
 import { createStepper } from '../../../core/ui/ui-stepper.js';
+import { focusInView } from '../../../core/ui/ui-focus.js';
 import { apiAvailable, buildBookingPayload, dayChip, formatSlotLabel, resultMessage, validateBooking } from './booking-ui.js';
 import { createCalendar } from './book-calendar.js';
 
@@ -83,10 +84,9 @@ function statusMarkup(result) {
  * Wire the booking form in `panel` (#book-panel). `service` preselects a category slug.
  * Returns { stepper, setService(slug) }.
  */
-export function initBooking({ panel, film, sound, service = '', now = () => new Date() }) {
+export function initBooking({ panel, service = '', now = () => new Date() }) {
   const form = panel.querySelector('#book-form');
   const success = panel.querySelector('#book-success');
-  const scene = panel.closest('.scene');
   const ui = {
     day: form.querySelector('[data-book-day]'),
     status: form.querySelector('[data-book-status]'),
@@ -163,8 +163,7 @@ export function initBooking({ panel, film, sound, service = '', now = () => new 
     success.innerHTML = successMarkup(result);
     form.hidden = true;
     success.hidden = false;
-    success.focus({ preventScroll: true });
-    sound?.('chime');
+    focusInView(success, { afterLayout: true });
   }
 
   function showFailure(result) {
@@ -174,7 +173,6 @@ export function initBooking({ panel, film, sound, service = '', now = () => new 
     }
     if (result.step) stepper.go(STEP_UNIT[result.step] ?? stepper.unit, { focus: false });
     if (result.reloadSlots) refreshSlots({ force: true });
-    sound?.('error');
   }
 
   async function submit() {
@@ -202,11 +200,8 @@ export function initBooking({ panel, film, sound, service = '', now = () => new 
   const stepper = createStepper(form, {
     pageWhen: PAGE_QUERY,
     validateUnit,
-    film,
-    sound,
     countText: ({ unit, total, name }) => STEP_TITLE(unit, total, name),
     onStep: ({ unit, mode }) => {
-      scene.dataset.step = String(unit + 1);
       form.dataset.mode = mode;
       if (unit === STEP_UNIT.time) refreshSlots();
     },
@@ -220,7 +215,6 @@ export function initBooking({ panel, film, sound, service = '', now = () => new 
   });
   chooseDay(firstOpenDay());
   calendar.select(st.date);
-  scene.dataset.step = '1';
   form.dataset.mode = stepper.mode;
 
   function setService(slug) {

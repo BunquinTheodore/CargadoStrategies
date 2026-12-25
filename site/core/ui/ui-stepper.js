@@ -1,7 +1,7 @@
 /**
- * Forms in steps inside one scene (R4 shared.md §6.3, api.md §17.3; partners §5.2).
+ * Forms in steps inside one section.
  *
- *   createStepper(form, { pageWhen, validateUnit, onStep, onSubmit, focusTo, film, sound, countText })
+ *   createStepper(form, { pageWhen, validateUnit, onStep, onSubmit, focusTo, countText })
  *   → { go(unit, { focus, cause }), next(), back(), reset(), unit, total, mode, hideIndex(), showIndex() }
  *
  * Units are 0-based. A unit is one [data-step], or, while `pageWhen` matches,
@@ -12,14 +12,14 @@
  * ", part 2 of 4". No live-region write on a unit change; [data-step-live] is
  * written only when the mode changes without a focus move. A failed Next
  * focuses the first invalid field, shows "{n} answer(s) need(s) a second
- * look." in .stepper__errors and plays sound('error').
+ * look." in .stepper__errors.
  *
  * Submit: before the last unit any submit is Next (implicit submission clicks
  * the first submit button even when it is hidden). On the last unit every unit
  * is validated; the earliest unit with an error is shown, otherwise
  * onSubmit(via) runs with via = the submitter's value, or 'default'.
  */
-import { focusInScene } from './ui-focus.js';
+import { focusInView } from './ui-focus.js';
 
 const ERROR_TEXT = (n) => (n === 1 ? '1 answer needs a second look.' : `${n} answers need a second look.`);
 
@@ -44,12 +44,10 @@ export function createStepper(form, {
   onStep,
   onSubmit,
   focusTo,
-  film,
-  sound,
   countText,
 } = {}) {
   const steps = Array.from(form.querySelectorAll('[data-step]'));
-  const scope = form.closest('.scene') || form.parentElement || form;
+  const scope = form.closest('section') || form.parentElement || form;
   const q = (sel) => form.querySelector(sel);
   const ui = {
     back: q('[data-step-back]'),
@@ -67,7 +65,7 @@ export function createStepper(form, {
   const indexes = () => Array.from(scope.querySelectorAll('.stepper__index'));
   const mql = pageWhen ? window.matchMedia(pageWhen) : null;
   const st = { unit: 0, furthest: 0, mode: mql?.matches ? 'page' : 'step', units: [] };
-  const focus = focusTo || ((el) => focusInScene(el, { film }));
+  const focus = focusTo || focusInView;
 
   function buildUnits() {
     if (st.mode !== 'page') return steps.map((s) => [s]);
@@ -144,7 +142,6 @@ export function createStepper(form, {
       ui.errors.textContent = ERROR_TEXT(errors.length);
       ui.errors.hidden = false;
     }
-    sound?.('error');
     if (first) focus(first);
   }
 
@@ -220,6 +217,5 @@ export function createStepper(form, {
     hideIndex() { indexes().forEach((el) => { el.hidden = true; }); },
     showIndex() { indexes().forEach((el) => { el.hidden = false; }); },
   };
-  form.csStepper = api;   // fit-audit drives the worst cases through it, like el.csPager
   return api;
 }

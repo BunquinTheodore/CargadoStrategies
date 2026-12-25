@@ -1,186 +1,50 @@
 <!doctype html>
-<html lang="en-CA" data-tier="C" data-tier-lock data-hdr-field="bone">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Legal · Cargado Strategies</title>
   <meta name="description" content="Professional disclosure, privacy policy, terms of use, partner code of conduct and straight answers from Cargado Strategies.">
-  <meta name="theme-color" content="#F5F0E6">
-  <meta name="view-transition" content="same-origin">
+  <meta name="theme-color" content="#0B0B0C">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script>
-    /* Mode (cut, touch-cut or flow) and tier before first paint; falls back to flow if the engine never starts. */
-    (function (d) {
-      var h = d.documentElement;
-      var FALLBACK_MS = 8000;
-      var mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
-      var pref = null;
-      /* No motion or sound switches (owner, 2026-10-20): forget choices made with the old footer switches. */
-      try { localStorage.removeItem('cs-motion'); localStorage.removeItem('cs-sound'); } catch (e) { /* storage blocked: nothing stored */ }
-      var rm = pref === 'reduced' || pref === 'full' ? pref === 'reduced' : mm('(prefers-reduced-motion: reduce)');
-      var coarse = mm('(pointer: coarse)') && !mm('(hover: hover) and (pointer: fine)');
-      var mode = rm ? 'flow' : coarse ? 'touch-cut' : 'cut';
-      h.classList.add('js', mode === 'flow' ? 'rm' : mode === 'cut' ? 'film' : 'touch-cut');
-      h.setAttribute('data-mode', mode);
-      if (!h.hasAttribute('data-tier-lock')) {
-        var c = navigator.connection, mem = navigator.deviceMemory;
-        h.setAttribute('data-tier', (c && c.saveData) || (mem && mem <= 2) ? 'C' : coarse ? 'B' : 'A');
-      }
-      /* If the site script never ran (a blocked or failed module), chrome.js drew no header:
-         give the page a plain nav so every page stays reachable. */
-      var rescueNav = function () {
-        if (d.querySelector('.site-header, .nav-rescue')) return;
-        var here = location.pathname.split('/').pop() || 'index.html';
-        var links = [['index.html', 'Home'], ['services.html', 'Services'], ['story.html', 'Story'],
-          ['partners.html', 'Application'], ['legal.html', 'Legal']];
-        var nav = d.createElement('nav');
-        nav.className = 'nav-rescue';
-        nav.setAttribute('aria-label', 'Main');
-        nav.innerHTML = links.map(function (l) {
-          return '<a href="' + l[0] + '"' + (l[0] === here ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
-        }).join('');
-        d.body.insertBefore(nav, d.body.firstChild);
-      };
-      /* Hidden (background) tabs cannot start the film, so their time does not count. */
-      var wait = function () {
-        d.addEventListener('visibilitychange', function f() {
-          if (d.visibilityState !== 'visible') return;
-          d.removeEventListener('visibilitychange', f);
-          arm();
-        });
-      };
-      var arm = function () {
-        setTimeout(function () {
-          if (h.classList.contains('film-ready')) return;
-          if (d.visibilityState === 'hidden') return wait();
-          /* film-fallback: film.js stands down if it is still building (film.js fallBackToFlow). */
-          h.classList.remove('film', 'touch-cut'); h.classList.add('rm', 'film-fallback'); h.setAttribute('data-mode', 'flow');
-          rescueNav();
-        }, FALLBACK_MS);
-      };
-      if (rm) setTimeout(rescueNav, FALLBACK_MS);
-      else if (d.visibilityState === 'hidden') wait();
-      else arm();
-    })(document);
-  </script>
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('is-ready')||d.classList.remove('js')},8000)</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <!-- Fonts load without blocking first paint; metric-matched fallbacks in base.css stop any shift on swap.
        Display type is Times New Roman (system); Tinos downloads only where it is missing. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Poppins:wght@500;600&amp;family=Tinos:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Poppins:wght@500;600&amp;family=Tinos:ital@0;1&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Poppins:wght@500;600&amp;family=Tinos:ital@0;1&amp;display=swap"></noscript>
   <link rel="stylesheet" href="core/design/base.css">
-  <link rel="stylesheet" href="core/design/fx.css">
+  <link rel="stylesheet" href="core/design/chrome.css">
   <link rel="stylesheet" href="core/design/ui.css">
-  <link rel="stylesheet" href="core/design/visual.css">
   <link rel="stylesheet" href="pages/legal.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <link rel="modulepreload" href="core/main.js">
-  <link rel="modulepreload" href="core/engine/film.js">
   <link rel="modulepreload" href="core/chrome/chrome.js">
   <script type="module" src="pages/legal.js"></script>
 </head>
-<body data-page="legal">
-  <!-- splash: the logo + name card (core/engine/splash.js, visual.css §1). Shared node, the same in every film shell. -->
-  <script>try{var n=performance.getEntriesByType('navigation')[0],r=document.referrer;if(n&&(n.type==='back_forward'||(n.type==='navigate'&&r&&new URL(r).origin===location.origin)))document.documentElement.classList.add('splash-skip')}catch(e){}</script>
-  <div class="splash" id="splash" aria-hidden="true">
-    <div class="splash__card">
-      <div class="mark splash__mark"><svg class="mark__c" viewBox="0 0 48 48" focusable="false"><path d="M37.4 10.6A19 19 0 1 0 37.4 37.4" pathLength="100"/></svg><svg class="mark__w" viewBox="0 0 48 48" focusable="false"><path d="M13.5 17 19.2 31.5 24 21.5 28.8 31.5 34.5 17" pathLength="100"/></svg></div>
-      <p class="splash__title" data-splash="name"><span class="splash__line"><span>Cargado</span></span><span class="splash__line"><span>Strategies<i class="splash__stop"></i></span></span></p>
-      <p class="splash__meta"><span class="splash__label" data-splash="founder"></span><span class="splash__label" data-splash="city"></span></p>
-    </div>
-  </div>
-  <!-- /splash -->
-  <!-- Shared chrome (2b): skip link and header, painted with the page; chrome.js wires them. -->
+<body data-page="legal" data-field="ink">
   <a class="skip-link" href="#content">Skip to Content</a>
-  <header class="site-header" data-hdr="bone">
+  <header class="site-header">
     <a class="brand" href="index.html" aria-label="Cargado Strategies, home"><img class="brand__mark" src="assets/img/brand/logo-mark@2x.png" srcset="assets/img/brand/logo-mark@2x.png 2x, assets/img/brand/logo-mark@3x.png 3x" alt="" width="41" height="40"><span class="brand__word">Cargado Strategies</span></a>
     <nav class="site-nav" aria-label="Main"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html">Home</a></li><li><a class="site-nav__link" href="services.html">Services</a></li><li><a class="site-nav__link" href="story.html">Story</a></li><li><a class="site-nav__link" href="partners.html">Application</a></li><li><a class="site-nav__link" href="contact.html">Contact</a></li></ul></nav>
-    <a class="site-header__account" href="account.html" hidden data-account>Log In</a>
-    <button class="nav-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">
-      <span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span>
-    </button>
-  </header>
-  <div class="stage">
-    <div class="fields" aria-hidden="true" data-field="bone"></div>
-    <main class="scenes" id="content">
-
-      <!-- L1 · Contents · bone · R: the five documents as index rows, with the fine print -->
-      <!-- @section legal/contents -->
-
-      <!-- L2 · Professional disclosure (SRS Appendix B) · bone · P: the paged document -->
-      <!-- @section legal/disclosure -->
-
-      <!-- L3 · Privacy policy (SRS Appendix B; CR06, CR07, CR10) · bone · P -->
-      <!-- @section legal/privacy -->
-
-      <!-- L4 · Terms of use (SRS Appendix B) · bone · P -->
-      <!-- @section legal/terms -->
-
-      <!-- L5 · Partner code of conduct (SRS Appendix B; CR04) · bone · P -->
-      <!-- @section legal/conduct -->
-
-      <!-- L6 · Q&A (FR16) · bone · R: an exclusive accordion, 3 per page; phones drill into one answer.
-           Footer links use legal.html#qa, so the eyebrow carries that id; panel ids (#qa-advice) deep-link. -->
-      <!-- @section legal/faq -->
-
-      <!-- L7 · Close · bone · M: the static medallion (W5 bookend, no globe on legal), one statement, one CTA (the C22 sheet, context "legal") -->
-      <!-- @section legal/close -->
-
-      <!-- Credits: the same on every page (R4 shared.md §5.4, DIRECTION §6.4), on legal's one bone field (§7.5). Shared node (2b). -->
-      <!-- @section legal/credits -->
-
-    </main>
-    <div class="iris" aria-hidden="true"></div>
-  </div>
-  <!-- WhatsApp sheet (C22): 2d's snippet, plan/round5/snippets/wa-sheet.html. Shared node (2b). -->
-  <dialog class="sheet" id="wa-sheet" aria-labelledby="wa-sheet-title">
-    <div class="sheet__paper paper">
-      <div class="sheet__head">
-        <p class="sheet__title eyebrow" id="wa-sheet-title">Get My Introduction</p>
-        <p class="sheet__tag" data-sheet-tag hidden>From Cargado Strategies</p>
-        <button type="button" class="link sheet__close" data-sheet-close>Close</button>
-      </div>
-      <form class="stepper sheet__form" novalidate>
-        <div class="stepper__status">
-          <span class="stepper__count" aria-hidden="true">Step 1 of 3 · What You Need</span>
-          <span class="stepper__bar"><span class="stepper__fill"></span></span>
-          <p class="stepper__errors" role="alert" hidden></p>
-        </div>
-        <div class="stepper__steps">
-          <fieldset class="stepper__step" data-step="need">
-            <legend><h3 class="stepper__title" tabindex="-1">What Do You Need?<span class="visually-hidden" data-step-of></span></h3></legend>
-            <div class="chips sheet__chips" data-sheet-needs></div>
-            <p class="sheet__note">No fee to you · No obligation</p>
-          </fieldset>
-          <fieldset class="stepper__step" data-step="city" hidden>
-            <legend><h3 class="stepper__title" tabindex="-1">Your City<span class="visually-hidden" data-step-of></span></h3></legend>
-            <label class="label" for="wa-city">City or town</label>
-            <input class="input" id="wa-city" name="city" type="text" placeholder="e.g. Winnipeg"
-                   autocomplete="address-level2" maxlength="60" aria-describedby="wa-city-why">
-            <p class="hint" id="wa-city-why">Cargado Strategies asks for your city only so it can introduce you to someone close to you.</p>
-          </fieldset>
-          <div class="stepper__step" data-step="send" role="group" aria-labelledby="wa-send-title" hidden>
-            <h3 class="stepper__title" id="wa-send-title" tabindex="-1">Open WhatsApp<span class="visually-hidden" data-step-of></span></h3>
-            <p class="label">Your message</p>
-            <p class="sheet__message" data-sheet-message></p>
-          </div>
-        </div>
-        <div class="stepper__nav">
-          <button type="button" class="btn btn--ghost" data-step-back>Back</button>
-          <button type="submit" class="btn btn--primary" data-step-next>Next <span class="btn__arrow" aria-hidden="true">→</span></button>
-          <a class="btn btn--primary" data-step-send data-sheet-go data-sfx="none" href="https://wa.me/12048692508" target="_blank" rel="noopener" hidden>
-            Open WhatsApp <span class="btn__arrow" aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </div>
-        <p class="stepper__send-hint hint" hidden>Opens WhatsApp with your message written. Nothing is sent until you tap send.</p>
-        <p class="sheet__contact" data-sheet-contact tabindex="-1" hidden>Rather call or email? <span data-sheet-phone>+1 (204) 869 2508</span> · <span data-sheet-email><span class="ph">[company email]</span></span></p>
-        <p class="sheet__done" data-sheet-done role="status"></p>
-      </form>
+    <div class="site-header__end">
+      <a class="site-header__account" href="account.html" hidden data-account>Log In</a>
+      <button class="nav-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
-  </dialog>
-  <div class="scroll-spacer"></div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <!-- @section legal/contents -->
+    <!-- @section legal/disclosure -->
+    <!-- @section legal/privacy -->
+    <!-- @section legal/terms -->
+    <!-- @section legal/conduct -->
+    <!-- @section legal/faq -->
+    <!-- @section legal/close -->
+  </main>
+
+  <footer class="site-foot" id="credits" data-field="ink" data-footer></footer>
+  <!-- @section shared/wa-sheet -->
 </body>
 </html>

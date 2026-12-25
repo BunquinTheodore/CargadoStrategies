@@ -1,11 +1,11 @@
 # Cargado Strategies website
 
-A one-screen-per-scroll "film" website for **Cargado Strategies** (Lee Holgado, Winnipeg, Manitoba). Cargado Strategies provides insurance, business strategy, outsourcing, web design, graphics, virtual assistance, software development, export and import, and contractor work itself, and introduces visitors to independent local professionals for everything else.
+The website of **Cargado Strategies** (Lee Holgado, Winnipeg, Manitoba). Cargado Strategies provides insurance, business strategy, outsourcing, web design, graphics, virtual assistance, software development, export and import, and contractor work itself, and introduces visitors to independent local professionals for everything else.
 
 - **Live:** https://cargadostrategies.vercel.app (Vercel project `cargadostrategies`, auto-deploys from `main`)
 - **Repo:** https://github.com/BunquinTheodore/CargadoStrategies (public, so never commit secrets)
-- **Film pages:** Home (`index.html`), Services, Story, For Professionals (`partners.html`), Contact (booking a free consultation), Legal
-- **App pages** (v2, ordinary scrolling pages, the only ones that load Firebase): `account.html` (log in, sign up, reset), `dashboard.html` (client: points, bookings, referral link), `partner-dashboard.html`, `admin.html`. They are `noindex` and not in the sitemap.
+- **Public pages:** Home (`index.html`), Services, Story, For Professionals (`partners.html`), Contact (booking a free consultation), Legal
+- **App pages** (the only ones that load Firebase): `account.html` (log in, sign up, reset), `dashboard.html` (client: points, bookings, referral link), `partner-dashboard.html`, `admin.html`. They are `noindex` and not in the sitemap.
 
 ## Quick start
 
@@ -25,19 +25,18 @@ Open `site/` only through `npm run dev`. A plain static server would show raw `<
 
 ```
 site/
-  index.html … contact.html thin film-page shells: <head>, header, one marker per section
-  account.html … admin.html app-page shells (accounts and dashboards, not scroll films)
-  core/                     shared by every page (one change = all 6 film pages)
-    engine/                 the scroll "film" (cuts, iris, touch, splash, dot globe, sound, mark-draw)
-    ui/                     dialog, stepper, pager, tabs, accordion, focus, orbit helpers
+  index.html … contact.html thin page shells: <head>, header, one marker per section
+  account.html … admin.html app-page shells (accounts and dashboards)
+  core/                     shared by every page (one change = every page)
+    ui/                     dialog, stepper, pager, tabs, focus, the service register
     chrome/                 header (with the account button), menu, footer, WhatsApp links and sheet
-    design/                 tokens and shared CSS (base, ui, fx, visual, orbit, app)
+    design/                 tokens and shared CSS (base, chrome, ui; app and dash for the app pages)
     account/                Firebase loader (SDK 10.12.2 from gstatic, lazy), auth, role guard, view models
-    lib/                    small helpers (text-case, fit-rule, send-inquiry, slots)
-    Section.js              base class every section extends: mount / enter / leave / cut
+    lib/                    small helpers (deep links, fade-up, founder copy, text-case, slots)
+    Section.js              base class of a section with behaviour
   sections/<page>/<name>/   one folder per section: <name>.html, <name>.css, <Name>.js
   sections/app/             the app pages' partials and page logic
-  pages/<page>.js|.css      page entries: boot the engine, mount the page's Section classes
+  pages/<page>.js|.css      page entries: fill config copy, boot, mount the page's Section classes
   assets/js/config.js       ALL owner content: name, phone, email, address, partners, booking, Firebase web config
 api/inquiry.js              Vercel function: emails every form/request to the owner (Resend)
 api/slots.js, api/book.js   booking: open slots (Google free/busy) and a booking (Calendar + Meet, email fallback)
@@ -49,7 +48,7 @@ build.mjs                   esbuild build: assembles sections, bundles JS/CSS, s
 serve.mjs                   local static server (assembles sections when serving site/)
 tests/                      node:test unit tests (npm test)
 docs/                       owner setup guides (Google Calendar, Firebase) and the v2 spec and plan
-tools/                      audits: fit, console, compliance, seek, perf, screenshots
+tools/                      checks: config, console, compliance, screenshots and layout
 plan/                       design history (round 4/5 specs, judgements, final audit, v2 verify)
 ```
 
@@ -57,10 +56,10 @@ Start every coding session by reading `CLAUDE.md` at the root, then `site/core/C
 
 ## Design rules
 
-- **Colours:** black and gold, plus a deep navy only in backgrounds (the `--navy-*` tokens of the ink field and the app pages). Never navy or blue on text, buttons, links, icons or borders.
+- **Colours:** black and gold, plus a deep navy only in backgrounds (`--navy-deep`). Never navy or blue on text, buttons, links, icons or borders.
 - **Type:** headings in Times New Roman (Title Case in the markup), body in Manrope, UI labels in Poppins, the header nav in Manrope semibold all caps. Nothing visible is set smaller than 14 px.
-- **One scroll = one section,** and every section fits one screen at every size, in cut, touch and reduced-motion (flow) modes.
-- **Buttons** are round, solid-gold glass (dark glass on the gold section).
+- **Layout:** ordinary scrolling editorial pages: alternating ink and bone sections, one shared label column, ruled rows. No pills, badges, decorative lines or boxed card grids.
+- **Buttons** are flat, 2 px corners: gold on ink, black on bone and gold.
 - **Facts:** never invent partners, stats, testimonials, licence numbers or photos.
 
 ## Email delivery (Resend)
@@ -122,10 +121,9 @@ When the real domain is ready:
 ```bash
 npm run build                                                  # must exit 0 with no warnings
 npm test                                                       # all unit tests pass
-node tools/console-check.mjs http://localhost:8000/            # 0 errors, all film and app pages and modes
+node tools/console-check.mjs http://localhost:8000/            # 0 errors, all pages and modes
 node tools/compliance-diff.mjs --dist                          # 0 missing / 0 altered
-node tools/fit-audit.mjs http://localhost:8000/ <page>.html    # also --touch and --flow
-node tools/shoot.mjs http://localhost:8000/ <page>.html --vp=1440x900,390x844 --out=plan/restructure/shots-x
+node tools/shoot.mjs http://localhost:8000/ <page>.html --vp=1440x900,820x1180,390x844   # look at them; fix every CHECK line
 ```
 
 This laptop is short on memory, so run one headless-browser tool at a time. The latest full gate run is in `plan/v2/verify.md`.
@@ -137,13 +135,11 @@ Owner-approved text removals are recorded in `plan/round5/compliance-baseline.js
 - **Removed notices and switches:**
   - no footer fine print and no "We only message from" line;
   - several partner, commission and coaching notices removed;
-  - no Sound/Motion switches (sound stays on; motion is calm by client request, 2026-11-07: one classic cut, one gentle rise, no cursor ring, magnetic pull, tilt or ambient loops; the services orbit keeps its slow spin, owner 2026-11-07).
+  - no Sound/Motion switches (the redesign has no sound; motion is calm by client request, 2026-11-07: one gentle rise, no loops).
 - **Legal page:** final, with no visible draft markers (the v2 clauses carry an invisible `data-draft="pending-lawyer-review"` marker until a lawyer approves them). Its privacy contact, Lee Holgado at the email above, is written into `sections/legal/privacy/privacy.html`.
 - **Nav:** centred, with Home, Services, Story, For Professionals, Contact (v2), plus the Log In / account button.
 - **Footer:** shows WhatsApp, the email, the Facebook page name and the address, with © under the brand.
-- **Story page:** opens with the logo story (W = Wealth, C = Cargado, Mark 11:24, KJV).
-- **Splash:** a ~1 s logo and name card (client request, 2026-11-07).
-- **Headings:** a `.rule[data-rule-fit]` underline runs to the end of its heading.
+- **Story page:** carries the logo story (W = Wealth, C = Cargado, Mark 11:24, KJV).
 
 ## Still needed from the owner
 

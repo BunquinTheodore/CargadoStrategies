@@ -1,5 +1,5 @@
 /**
- * dashboard.html: an app page (v2 §8), not a scroll film: no boot(), engine or splash.
+ * dashboard.html: an app page: its own header and entry, no boot().
  * The page logic is in sections/app/dashboard/dashboard-page.js; Firebase loads only when needed.
  */
 import { initDashboard } from '../sections/app/dashboard/dashboard-page.js';

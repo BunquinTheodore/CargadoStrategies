@@ -3,8 +3,7 @@
 .app-switch { display: flex; gap: var(--space-xs); }
 .app-switch .chip { flex: 1; justify-content: center; }
 .app-auth__google { display: grid; gap: var(--space-s); }
-.app-or { display: flex; align-items: center; gap: var(--space-s); font: 500 var(--fs-label)/1 var(--font-ui); color: var(--fg-muted); }
-.app-or::before, .app-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.app-or { font: 500 var(--fs-label)/1 var(--font-ui); color: var(--fg-muted); }
 .app-auth__alt { justify-self: start; min-height: var(--tap-min); font-size: var(--fs-note); }
 .app-auth__consent { margin-top: 0; }
 /* The card fits one screen (owner, 2026-10-26): from 1280x720 up, log in and sign up show whole

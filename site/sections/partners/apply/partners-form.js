@@ -15,7 +15,7 @@ import { CATEGORIES, CONTACT_EMAIL, CONTACT_EMAIL_LABEL, SITE_NAME, categoryBySl
 import { waLink } from '../../../core/chrome/whatsapp.js';
 import { escapeHtml } from '../../../core/chrome/chrome.js';
 import { createStepper } from '../../../core/ui/ui-stepper.js';
-import { focusInScene } from '../../../core/ui/ui-focus.js';
+import { focusInView } from '../../../core/ui/ui-focus.js';
 
 /** Categories where a current licence is required to be listed (CR02). */
 const LICENCE_REQUIRED = new Set(['insurance', 'legal', 'mortgage', 'real-estate']);
@@ -252,14 +252,9 @@ function syncStepOf(form, { unit, mode }) {
 
 /* ---------- controller ---------- */
 
-/**
- * Wire the form as a stepper. `film` is the engine (focus moves through
- * focusInScene), `sfx` the boot() facade: the success chime is the only
- * voice the form plays (DIRECTION §8; the click blip is automatic).
- */
-export function initPartnerForm({ form, success, film, sfx }) {
+/** Wire the form as a stepper. Returns the stepper's API. */
+export function initPartnerForm({ form, success }) {
   let attempted = false;
-  const focusTo = (el, opts = {}) => focusInScene(el, { film, ...opts });
   // Explicit aria-invalid="false" until a Next: Chrome otherwise reports the
   // empty required selects and checkboxes as "invalid" before anyone answers.
   RULES.forEach(({ field }) => setFieldError(form, field, ''));
@@ -276,11 +271,9 @@ export function initPartnerForm({ form, success, film, sfx }) {
   const stepper = createStepper(form, {
     pageWhen: PAGE_WHEN,
     validateUnit,
-    film,
-    focusTo,
     countText: ({ unit, mode }) => countLabel(progressOf(form, unit, mode)),
     onStep: (state) => syncStepOf(form, state),
-    onSubmit: (via) => submit({ form, success, via: via === 'email' ? 'email' : 'whatsapp', stepper, focusTo, sfx }),
+    onSubmit: (via) => submit({ form, success, via: via === 'email' ? 'email' : 'whatsapp', stepper }),
   });
 
   syncStepOf(form, stepper);
@@ -306,28 +299,27 @@ export function initPartnerForm({ form, success, film, sfx }) {
     toggleSuccess(form, success, false);
     stepper.showIndex();
     stepper.go(0, { focus: false, cause: 'edit' });
-    focusTo(fieldEl(form, 'business'), { afterLayout: true });
+    focusInView(fieldEl(form, 'business'), { afterLayout: true });
   });
   setupEmailOption(form);
   return stepper;
 }
 
-function submit({ form, success, via, stepper, focusTo, sfx }) {
+function submit({ form, success, via, stepper }) {
   const values = readValues(form);
   if (values.website) {
     // Honeypot filled: almost certainly a bot. Pretend it worked, open nothing.
-    showSuccess({ form, success, via, href: '', stepper, focusTo });
+    showSuccess({ form, success, via, href: '', stepper });
     return;
   }
   const href = handOffLink(via, values);
   emailCopy(via, values);
   if (href.startsWith('mailto:')) window.location.href = href;
   else window.open(href, '_blank', 'noopener');
-  sfx?.play('success');
-  showSuccess({ form, success, via, href, stepper, focusTo });
+  showSuccess({ form, success, via, href, stepper });
 }
 
-function showSuccess({ form, success, via, href, stepper, focusTo }) {
+function showSuccess({ form, success, via, href, stepper }) {
   const email = via === 'email' && CONTACT_EMAIL;
   success.querySelector('[data-success-text]').textContent = email
     ? 'Your email app has opened with your application written out. Nothing is sent until you press send.'
@@ -337,7 +329,7 @@ function showSuccess({ form, success, via, href, stepper, focusTo }) {
   if (href) success.querySelector('#apply-success-link').href = href;
   stepper.hideIndex();
   toggleSuccess(form, success, true);
-  focusTo(success.querySelector('#apply-success-title'), { afterLayout: true });
+  focusInView(success.querySelector('#apply-success-title'), { afterLayout: true });
 }
 
 function toggleSuccess(form, success, done) {

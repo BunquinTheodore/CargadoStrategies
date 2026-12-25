@@ -9,7 +9,7 @@
  *
  * Inputs: plan/round5/compliance-baseline.json (stage 0 snapshot of site/) and
  * plan/round5/compliance-moves.json (§10 list). Each page is rendered in headless Chrome
- * (1440x900, engine ready, plus ?review=1 so hidden proof slots count) and its textContent read,
+ * (1440x900, page ready, plus ?review=1 so hidden proof slots count) and its textContent read,
  * dialogs included, as the baseline was.
  *
  * Every baseline item (notice, hint, offer fine print, legal draft, fine print, FAQ question and
@@ -40,14 +40,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluate, filmHook, interceptResponses, launchChrome, navigate, parseArgs, setMedia, setViewport, sleep, waitReadyExpr } from './lib/cdp.mjs';
+import { evaluate, launchChrome, navigate, parseArgs, setMedia, setViewport, sleep, stayOn, waitReadyExpr } from './lib/cdp.mjs';
 import { serveDir } from './lib/serve.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = join(ROOT, 'plan/round5/compliance-baseline.json');
 const MOVES = join(ROOT, 'plan/round5/compliance-moves.json');
 const CONFIG = join(ROOT, 'site/assets/js/config.js');
-const HOOK = '__complianceFilm';
 const READY_TIMEOUT_MS = 8000;
 const SETTLE_MS = 1500;
 const ALTERED_OVERLAP = 0.6;
@@ -150,7 +149,7 @@ async function pageText(api, base, page) {
   const texts = [];
   for (const q of ['', '?review=1']) {
     await navigate(api, `${base}${page}${q}`);
-    await evaluate(api.send, waitReadyExpr(HOOK, READY_TIMEOUT_MS));
+    await evaluate(api.send, waitReadyExpr(READY_TIMEOUT_MS));
     await sleep(SETTLE_MS);
     texts.push(norm(await evaluate(api.send, READ_TEXT)));
   }
@@ -166,7 +165,7 @@ const DYNAMIC = '[role="status"], [aria-live], .pager, [data-days-range], [data-
 const EXTRACT = (keywords, dynamic) => `(() => {
   const live = (el) => !!el.closest(${JSON.stringify(dynamic)});
   const norm = (s) => String(s).replace(/[\\u00a0\\s]+/g, ' ').trim();
-  const where = (el) => { const s = el.closest('.scene[id], dialog[id]'); return s ? s.tagName.toLowerCase() + '#' + s.id : 'page'; };
+  const where = (el) => { const s = el.closest('section[id], dialog[id]'); return s ? s.tagName.toLowerCase() + '#' + s.id : 'page'; };
   const item = (el, text = el.textContent) => ({ where: where(el), text: norm(text) });
   const grab = (sel) => [...document.querySelectorAll(sel)].filter((el) => !live(el)).map((el) => item(el)).filter((x) => x.text);
   const sentences = (text) => norm(text).split(/(?<=[.!?])\\s+(?=[A-Z[])/);
@@ -179,10 +178,6 @@ const EXTRACT = (keywords, dynamic) => `(() => {
     const at = q ? full.indexOf(q.textContent) : -1;
     return { where: where(d), question: norm(q ? q.textContent : ''), answer: norm(at < 0 ? full : full.slice(at + q.textContent.length)) };
   });
-  const qa = [...document.querySelectorAll('.qa__panel')].flatMap((panel) => {
-    const q = norm(panel.querySelector('.qa__title')?.textContent || '');
-    return [...panel.querySelectorAll('[data-page-item]')].map((p) => ({ where: where(panel), question: q, answer: norm(p.textContent) }));
-  });
   const compliance = [...document.querySelectorAll('[data-compliance]')].flatMap(blocks)
     .flatMap((el) => sentences(el.textContent).map((s) => item(el, s)));
   const words = ${JSON.stringify(keywords)}.map((k) => new RegExp('\\\\b' + k.replace(/[.*+?^$()|[\\]\\\\]/g, '\\\\$&') + '\\\\b', 'i'));
@@ -190,7 +185,7 @@ const EXTRACT = (keywords, dynamic) => `(() => {
     .flatMap((el) => sentences(el.textContent).filter((s) => words.some((w) => w.test(s))).map((s) => item(el, s)));
   return {
     notice: grab('.notice'), hint: grab('.hint'), offerFine: grab('.offer__fine, .offer-line'), legalDraft: grab('[data-draft]'),
-    fineprint: grab('.fineprint'), ph: grab('.ph'), details: [...details, ...qa].filter((x) => x.answer),
+    fineprint: grab('.fineprint'), ph: grab('.ph'), details: details.filter((x) => x.answer),
     sentences: [...compliance, ...keyed].filter((x) => x.text.length > 3),
   };
 })()`;
@@ -214,7 +209,7 @@ async function regenerate(api, base, old) {
     const reads = [];
     for (const q of ['', '?review=1']) {
       await navigate(api, `${base}${page}${q}`);
-      await evaluate(api.send, waitReadyExpr(HOOK, READY_TIMEOUT_MS));
+      await evaluate(api.send, waitReadyExpr(READY_TIMEOUT_MS));
       await sleep(SETTLE_MS);
       reads.push(await evaluate(api.send, EXTRACT(KEYWORDS, DYNAMIC)));
     }
@@ -225,7 +220,7 @@ async function regenerate(api, base, old) {
     note: REGEN_NOTE,
     generated: new Date().toISOString(),
     source: 'dist/ (node tools/compliance-diff.mjs --dist --regenerate)',
-    method: `rendered DOM (headless Chrome, 1440x900, engine ready + ${SETTLE_MS} ms, plain and ?review=1), textContent so hidden/closed content is included`,
+    method: `rendered DOM (headless Chrome, 1440x900, page ready + ${SETTLE_MS} ms, plain and ?review=1), textContent so hidden/closed content is included`,
     pages,
     filledPlaceholders: old.filledPlaceholders || [],
   };
@@ -267,7 +262,7 @@ async function main() {
   const base = server ? server.base : opts.base;
   const { api, close } = await launchChrome({ prefix: 'compliance-' });
   try {
-    await interceptResponses(api, [filmHook(HOOK)], { stayOn: new URL(base).origin });
+    await stayOn(api, new URL(base).origin);
     await setViewport(api.send, 1440, 900);
     await setMedia(api.send, {});
     if (opts.regenerate) return await regenerate(api, base, baseline);

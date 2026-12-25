@@ -12,89 +12,62 @@ import { insuranceRedirect } from '../site/sections/services/inquiry/services-in
 
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
 const read = (path) => readFileSync(SITE + path, 'utf8');
-const WORD_BUDGET = 60;
-const GROUP_BUDGET = 3;
 
-/** Business Consultation (owner, 2026-11-01) sits by Business Strategy, before the back-office scene (now Virtual Assistant). */
-const CONSULT_SCENE = { id: 'ours-consultation', aliases: ['business-consultation'], field: 'bone', archetype: 'M' };
-/** The founder's own new services after outsourcing, one scene each (Graphics and Virtual Assistant share one). */
-const AFTER_OUTSOURCING = [
-  { id: 'ours-web', aliases: ['web-design'], field: 'ink', archetype: 'M' },
-  { id: 'ours-creative', aliases: ['graphics'], field: 'bone', archetype: 'R' },
-  { id: 'ours-software', aliases: ['software-development'], field: 'ink', archetype: 'M' },
-  { id: 'ours-contractor', aliases: ['contractor'], field: 'bone', archetype: 'R' },
-  { id: 'ours-health', aliases: ['health-care'], field: 'ink', archetype: 'O' },
-  { id: 'ours-trade', aliases: ['export-import'], field: 'ink', archetype: 'M' },
+/** The founder's own services that book a consultation, one section each (owner, 2026-11-01). */
+const OWN_SECTIONS = [
+  { id: 'ours-consultation', aliases: ['business-consultation'], field: 'bone' },
+  { id: 'ours-web', aliases: ['web-design'], field: 'ink' },
+  { id: 'ours-creative', aliases: ['graphics'], field: 'bone' },
+  { id: 'ours-software', aliases: ['software-development'], field: 'ink' },
+  { id: 'ours-trade', aliases: ['export-import'], field: 'bone' },
+  { id: 'ours-contractor', aliases: ['contractor'], field: 'ink' },
+  { id: 'ours-health', aliases: ['health-care'], field: 'bone' },
 ];
-const OWN_SCENES = [CONSULT_SCENE, ...AFTER_OUTSOURCING];
-const NEW_SLUGS = OWN_SCENES.flatMap((s) => s.aliases);
+const NEW_SLUGS = OWN_SECTIONS.flatMap((s) => s.aliases);
 
 const partial = (name) => read(`sections/services/${name}/${name}.html`);
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 const openTag = (html) => html.match(/^<section [^>]*>/)?.[0];
 const markers = () => [...read('services.html').matchAll(/<!-- @section (services\/[\w-]+) -->/g)].map((m) => m[1]);
-const visibleWords = (html) => html
-  .replace(/<span class="visually-hidden">[^<]*<\/span>/g, '')
-  .replace(/<[^>]+>/g, ' ')
-  .split(/\s+/)
-  .filter((w) => /\p{L}|\p{N}/u.test(w));
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-/** Every film scene of the assembled page, in order: { id, aliases, field, archetype }. */
-function scenes() {
+/** Every section of the assembled page, in order: { id, aliases, field }. */
+function sections() {
   const html = readAssembled(`${SITE}services.html`);
-  return [...html.matchAll(/<section class="scene[^"]*"[^>]*>/g)].map(([tag]) => ({
+  return [...html.matchAll(/<section class="sec[ "][^>]*>/g)].map(([tag]) => ({
     id: attr(tag, 'id'),
     aliases: (attr(tag, 'data-alias') || '').split(/\s+/).filter(Boolean),
     field: attr(tag, 'data-field'),
-    archetype: attr(tag, 'data-archetype'),
   }));
 }
 
-test('the orbit replaces the intro as the first scene; consultation precedes the back-office (Virtual Assistant) scene, the rest follow it', () => {
-  const list = markers();
-  assert.equal(list[0], 'services/orbit');
-  assert.ok(!list.includes('services/intro'));
-  assert.ok(!existsSync(`${SITE}sections/services/intro`), 'intro/ is deleted');
-  const at = list.indexOf('services/ours-outsourcing');
-  assert.equal(list[at - 1], `services/${CONSULT_SCENE.id}`);
-  assert.equal(list[at - 2], 'services/ours-includes');
-  assert.deepEqual(list.slice(at + 1, at + 1 + AFTER_OUTSOURCING.length), AFTER_OUTSOURCING.map((s) => `services/${s.id}`));
-  assert.equal(list[at + 1 + AFTER_OUTSOURCING.length], 'services/finder');
+test('the register opens the page, then the own services in order, then the finder', () => {
+  assert.deepEqual(markers().slice(0, 13), ['orbit', 'ours-insurance', 'ours-strategy', 'ours-includes', 'ours-consultation', 'ours-web',
+    'ours-creative', 'ours-outsourcing', 'ours-software', 'ours-trade', 'ours-contractor', 'ours-health', 'finder'].map((id) => `services/${id}`));
 });
 
-test('each new scene partial is one scene with its id, field, archetype and aliases, no trailing newline', () => {
-  for (const want of [{ id: 'orbit', aliases: [], field: 'ink', archetype: 'stage' }, ...OWN_SCENES]) {
+test('each own service partial is one section with its id, field and aliases, no trailing newline', () => {
+  for (const want of [{ id: 'orbit', aliases: [], field: 'ink' }, ...OWN_SECTIONS]) {
     const html = partial(want.id);
     const open = openTag(html);
     assert.ok(open, `${want.id} starts with <section>`);
     assert.equal(attr(open, 'id'), want.id);
     assert.equal(attr(open, 'data-field'), want.field, want.id);
-    assert.equal(attr(open, 'data-archetype'), want.archetype, want.id);
     assert.deepEqual((attr(open, 'data-alias') || '').split(/\s+/).filter(Boolean), want.aliases, want.id);
-    assert.ok(attr(open, 'data-title'), `${want.id} has a data-title`);
     assert.ok(html.endsWith('</section>'), `${want.id}: no trailing newline`);
   }
 });
 
-test('the new scenes keep the word and group budgets', () => {
-  for (const id of ['orbit', ...OWN_SCENES.map((s) => s.id)]) {
-    const html = partial(id);
-    assert.ok(visibleWords(html).length <= WORD_BUDGET, `${id}: ${visibleWords(html).length} words`);
-    assert.ok((html.match(/data-group="/g) || []).length <= GROUP_BUDGET, `${id}: groups`);
-  }
-});
-
-test('no scene id equals a category slug, and every new slug resolves to a scene alias', () => {
-  const list = scenes();
+test('no section id equals a category slug, and every new slug resolves to a section alias', () => {
+  const list = sections();
   const ids = new Set(list.map((s) => s.id));
-  CATEGORIES.forEach((c) => assert.ok(!ids.has(c.slug), `scene id ${c.slug}`));
+  CATEGORIES.forEach((c) => assert.ok(!ids.has(c.slug), `section id ${c.slug}`));
   const aliases = new Set(list.flatMap((s) => s.aliases));
   NEW_SLUGS.forEach((slug) => assert.ok(aliases.has(slug), `alias ${slug}`));
 });
 
-test('every orbit group link lands on a services scene (id or alias)', () => {
-  const targets = new Set(scenes().flatMap((s) => [s.id, ...s.aliases]));
+test('every orbit group link lands on a services section (id or alias)', () => {
+  const targets = new Set(sections().flatMap((s) => [s.id, ...s.aliases]));
   ORBIT_GROUPS.forEach(({ href }) => {
     const [page, hash] = href.split('#');
     assert.equal(page, 'services.html');
@@ -102,44 +75,34 @@ test('every orbit group link lands on a services scene (id or alias)', () => {
   });
 });
 
-test('the page rhythm: no neighbouring archetype repeats, gold once, ink at least half', () => {
-  const list = scenes();
-  list.forEach((s, i) => {
-    if (i && !/^(stage|credits)$/.test(s.archetype)) assert.notEqual(s.archetype, list[i - 1].archetype, `#${list[i - 1].id} / #${s.id}`);
-  });
+test('the page rhythm: gold once, and light sections never touch', () => {
+  const list = sections();
   assert.equal(list.filter((s) => s.field === 'gold').length, 1);
-  assert.ok(list.filter((s) => s.field === 'ink').length * 2 >= list.length);
+  list.forEach((s, i) => { if (i && s.field === 'bone') assert.notEqual(list[i - 1].field, 'bone', `#${list[i - 1].id} / #${s.id}`); });
 });
 
-test('the services orbit: one static node per group in order, the logo, the owner legend', () => {
+test('the services register: one row per group in order, its links on this page, the owner legend', () => {
   const html = partial('orbit');
-  const nodes = [...html.matchAll(/<a class="orbit__node" href="([^"]+)" data-slug="([^"]+)"><span class="orbit__label">([^<]+)<\/span><\/a>/g)];
-  assert.deepEqual(nodes.map(([, , slug, name]) => ({ slug, name })), ORBIT_GROUPS.map(({ slug, name }) => ({ slug, name })));
-  const targets = new Set(scenes().flatMap((s) => [s.id, ...s.aliases]));
-  nodes.forEach(([, href]) => assert.ok(href.startsWith('#') && targets.has(href.slice(1)), href));
-  assert.match(html, /<div class="orbit__centre"><div class="mark mark--logo" aria-hidden="true"><img class="mark__logo" src="assets\/img\/brand\/logo-full-orbit\.webp" alt=""/);
-  const legend = html.match(/<p class="[^"]*sorbit__legend[^"]*"[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  const rows = [...html.matchAll(/<li class="reg__row" data-slug="([^"]+)">[\s\S]*?<a class="reg__name" href="([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(rows.map(([, slug, , name]) => ({ slug, name })), ORBIT_GROUPS.map(({ slug, name }) => ({ slug, name })));
+  const targets = new Set(sections().flatMap((s) => [s.id, ...s.aliases]));
+  rows.forEach(([, , href]) => assert.ok(href.startsWith('#') && targets.has(href.slice(1)), href));
+  const legend = html.match(/<p class="[^"]*services__legend[^"]*"[^>]*>([\s\S]*?)<\/p>/)?.[1];
   assert.equal(plain(legend || ''), ORBIT_LEGEND);
 });
 
-test('services.css imports the shared orbit CSS before the orbit scene, and every new scene before the bands', () => {
-  const imports = [...read('pages/services.css').matchAll(/@import "([^"]+)";/g)].map((m) => m[1]);
-  const core = imports.indexOf('../core/design/orbit.css');
-  const orbit = imports.indexOf('../sections/services/orbit/orbit.css');
-  const bands = imports.indexOf('../sections/services/_bands.css');
-  assert.ok(core >= 0 && orbit > core, 'core orbit.css first');
-  assert.ok(!imports.some((p) => p.includes('/intro/')));
-  OWN_SCENES.forEach(({ id }) => {
-    const at = imports.indexOf(`../sections/services/${id}/${id}.css`);
-    assert.ok(at > orbit && at < bands, id);
+test('every stylesheet the public pages import exists', () => {
+  ['home', 'services', 'story', 'partners', 'legal', 'contact'].forEach((page) => {
+    const imports = [...read(`pages/${page}.css`).matchAll(/@import "([^"]+)";/g)].map((m) => m[1]);
+    assert.ok(imports.length, page);
+    imports.forEach((p) => assert.ok(existsSync(`${SITE}pages/${p}`), p));
   });
-  imports.forEach((p) => assert.ok(existsSync(`${SITE}pages/${p}`), p));
 });
 
 test('every founder-owned category has an offer and a credential line; new ones book a consultation', () => {
   const ours = CATEGORIES.filter((c) => c.ownership === 'founder' || c.ownership === 'both');
   assert.ok(ours.every(isOurs));
-  const ids = new Set(scenes().map((s) => s.id));
+  const ids = new Set(sections().map((s) => s.id));
   ours.forEach(({ slug }) => {
     const offer = FOUNDER_OFFERS[slug];
     assert.ok(offer, `FOUNDER_OFFERS.${slug}`);
@@ -154,8 +117,8 @@ test('every founder-owned category has an offer and a credential line; new ones 
   assert.equal(bookingHref('web-design'), 'contact.html?service=web-design#book');
 });
 
-test('the new scenes book a consultation: the CTA links to Contact, the description comes from config', () => {
-  OWN_SCENES.forEach(({ id, aliases }) => {
+test('the own services book a consultation: the CTA links to Contact, the description comes from config', () => {
+  OWN_SECTIONS.forEach(({ id, aliases }) => {
     const html = partial(id);
     const ctas = [...html.matchAll(/<a class="btn btn--primary" href="([^"]+)"[^>]*>([^<]+)</g)];
     assert.equal(ctas.length, 1, `${id}: one primary CTA`);
@@ -170,7 +133,7 @@ test('the new scenes book a consultation: the CTA links to Contact, the descript
   });
 });
 
-test('the contractor scene lists its ten items from config', () => {
+test('the contractor section lists its ten items from config', () => {
   const html = partial('ours-contractor');
   const items = [...html.matchAll(/<span class="[^"]*own__item[^"]*">([^<]+)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(items, [...categoryBySlug('contractor').items]);
@@ -182,7 +145,7 @@ test('insurance: the policy review link with its hint, and the old behaviour whe
   assert.equal(insuranceLink(''), null);
   const html = partial('ours-insurance');
   assert.match(html, /data-insurance-cta[^>]*>Ask About Insurance/);
-  assert.doesNotMatch(html, /data-insurance-hint/);   // owner, 2026-10-25: no hint under it on this scene
+  assert.doesNotMatch(html, /data-insurance-hint/);   // owner, 2026-10-25: no hint under it on this section
   assert.match(html, /href="contact\.html\?service=insurance#book">Book a Free Consultation</);
   assert.match(html, /data-founder-photo="navy"/);
   assert.ok(FOUNDER_PHOTOS.navy);
