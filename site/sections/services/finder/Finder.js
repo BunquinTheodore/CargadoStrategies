@@ -22,9 +22,6 @@ export class Finder extends Section {
     $('#finder-root').hidden = !FINDER_ON;
     // "Sorted by distance only. This list…" stands beside a list; the concierge shows none.
     $$('[data-list-note]', section).forEach((el) => { el.hidden = !FINDER_ON; });
-    // With the concierge, "See Every Kind of Help" sits on the CTA's row (owner, 2026-10-20).
-    const allHelp = $('.finder__action [data-categories-open]', section);
-    if (!FINDER_ON && allHelp) $('.concierge__row', section)?.append(allHelp);
   }
 
   mount() {
@@ -35,6 +32,8 @@ export class Finder extends Section {
         this.finder = initFinder({ root: $('#finder-root') });
       }).catch((error) => console.error('[services] the finder failed to load', error));
     } else {
+      // Cancelled here so a tap before concierge.js arrives does not reload the page.
+      $('#concierge').addEventListener('submit', (event) => event.preventDefault());
       import('./concierge.js').then(({ initConcierge }) => initConcierge($('#concierge'), { sheet }))
         .catch((error) => console.error('[services] the concierge failed to load', error));
       // #finder and #inquiry never ask twice: what the concierge was told fills the inquiry, which then opens on its next step.

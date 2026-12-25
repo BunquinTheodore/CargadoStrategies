@@ -42,7 +42,7 @@
 }
 @media (max-width: 559px) {
   .hero__side .btn { width: 100%; }
-  /* Closer in, from the Rockies to Toronto. */
-  .horizon__map { width: 170%; margin-left: -21%; }
+  /* The whole country, coast to coast; Vancouver's name starts at its dot so it stays on screen. */
+  .horizon__city[style^="--x:6.67%"] a { transform: translateX(-14px); }
   .horizon__city--wide { display: none; }
 }

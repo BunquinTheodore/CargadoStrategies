@@ -193,7 +193,7 @@ Add an entry to `CATEGORIES` in `assets/js/config.js`:
 },
 ```
 
-The new category shows up by itself in the home page service tiles, the finder's "What do you need?" list, the Services category rail, the inquiry form and the partner application form. Its deep link `services.html#<slug>` works straight away. Do not use a slug that is already a scene id on the Services page (`orbit`, `finder`, `categories`, `inquiry`, `close`, `ours-insurance`, `ours-strategy`, `ours-includes`, `ours-consultation`, `ours-outsourcing`, `ours-web`, `ours-creative`, `ours-software`, `ours-contractor`, `ours-trade`).
+The new category shows up by itself in the finder's "What do you need?" list, the Services category rail, the inquiry form and the partner application form. The Home service list is written in `sections/home/orbit/orbit.html`, so add a line there too (its descriptions come from config). The deep link `services.html#<slug>` works straight away. Do not use a slug that is already a scene id on the Services page (`orbit`, `finder`, `categories`, `inquiry`, `close`, `ours-insurance`, `ours-strategy`, `ours-includes`, `ours-consultation`, `ours-outsourcing`, `ours-web`, `ours-creative`, `ours-software`, `ours-contractor`, `ours-trade`).
 
 For a category with `ownership: 'founder'` or `'both'`, also add its offer and credential line to `FOUNDER_OFFERS` in `sections/services/services-data.js` and `FOUNDER_LINES` in `sections/services/categories-dialog/services-categories.js` (with `[bracket]` placeholders until the details are confirmed).
 
