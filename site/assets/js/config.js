@@ -18,14 +18,10 @@ export const PHONE = Object.freeze({
 
 export const WHATSAPP_BASE = `https://wa.me/${PHONE.whatsapp}`;
 
-/**
- * TODO(founder): replace with the Cargado Strategies Facebook page URL.
- * Until then the link opens Facebook's home page; FACEBOOK_IS_PLACEHOLDER lets
- * pages show a [Facebook page link to confirm] note where useful.
- */
-export const FACEBOOK_URL = 'https://www.facebook.com/';
-export const FACEBOOK_IS_PLACEHOLDER = true;
-/** The Facebook / Messenger page name (owner, 2026-10-18). The page URL is still to confirm. */
+/** The Facebook page (owner, 2026-12-25). */
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61591105483140';
+export const FACEBOOK_IS_PLACEHOLDER = false;
+/** The Facebook / Messenger page name (owner, 2026-10-18). */
 export const FACEBOOK_PAGE_NAME = 'CarGado Wealth Strategies';
 
 /** Business address (owner, 2026-10-18), shown in the footer and menu contact list. */
