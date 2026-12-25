@@ -3,11 +3,10 @@
  * opened by every client CTA. Three steps on ui-stepper.js (need → city →
  * open WhatsApp), the message written by whatsapp.js buildIntro().
  *
- *   const sheet = initWaSheet({ film, sfx });   // main.js, once, lazily
+ *   const sheet = initWaSheet();   // main.js, once, lazily
  *   sheet.open({ need: 'insurance', context: 'founder', trigger: button });
  *
- * Markup: plan/round5/snippets/wa-sheet.html, pasted into the page's
- * <dialog id="wa-sheet">. The need chips are rendered here from NEED_CHIPS.
+ * Markup: sections/shared/wa-sheet/wa-sheet.html. The need chips are rendered here from NEED_CHIPS.
  * Triggers carry data-wa-sheet (step), data-need, data-context and data-city
  * (api.md §13); open({ trigger }) reads them when the call does not pass them.
  * A hash of #wa-sheet (or #wa-sheet?contact) opens the sheet too.
@@ -20,9 +19,9 @@
  * own "Ask About …" text when it has one) and shows the need as a removable
  * chip; an opener without data-need starts from a clear selection.
  *
- * Side effects: the city goes to sessionStorage['cs-city'] (the W4 arc), and
- * "Open WhatsApp" dispatches document `cs:wa-opened` { need, city, context }
- * (sfx.js plays the chime on it). The link itself is a real wa.me link in a
+ * Side effects: the city goes to sessionStorage['cs-city'] (prefilled next time), and
+ * "Open WhatsApp" dispatches document `cs:wa-opened` { need, city, context }.
+ * The link itself is a real wa.me link in a
  * new tab, so the browser opens it, never a script popup.
  */
 import { openDialog, closeDialog } from '../ui/ui-dialog.js';
@@ -93,7 +92,7 @@ function ensureDirect(form) {
   if (!step) return null;
   const note = document.createElement('p');
   note.className = 'sheet__note sheet__direct';
-  note.innerHTML = `<a class="link" data-sheet-direct data-sfx="none" href="${escapeHtml(waLink(pageMessage('home')))}" target="${NEW_TAB}" rel="noopener">Just open WhatsApp <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>`;
+  note.innerHTML = `<a class="link" data-sheet-direct href="${escapeHtml(waLink(pageMessage('home')))}" target="${NEW_TAB}" rel="noopener">Just open WhatsApp <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>`;
   step.append(note);
   return note.querySelector('a');
 }
@@ -131,7 +130,7 @@ function storeCity(city) {
   try {
     if (city) sessionStorage.setItem(CITY_KEY, city);
   } catch {
-    /* storage blocked: the W4 arc falls back to Winnipeg */
+    /* storage blocked: the city is asked again next time */
   }
 }
 
@@ -198,7 +197,7 @@ function fallbackSheet() {
   };
 }
 
-export function initWaSheet({ film, sfx, dialog = document.getElementById('wa-sheet') } = {}) {
+export function initWaSheet({ dialog = document.getElementById('wa-sheet') } = {}) {
   const form = dialog?.querySelector('form.stepper');
   if (!form) return fallbackSheet();
   const $ = (sel) => dialog.querySelector(sel);
@@ -262,8 +261,6 @@ export function initWaSheet({ film, sfx, dialog = document.getElementById('wa-sh
     },
     onSubmit: () => ui.go.click(),
     focusTo: (el) => el.focus({ preventScroll: true }),
-    film,
-    sound: (name) => sfx?.play(name),
     countText: ({ unit, total, name }) => {
       const index = STEPS.includes(name) ? STEPS.indexOf(name) : unit;
       return `Step ${index + 1} of ${total} · ${STEP_LABELS[STEPS[index]] || ''}`;
@@ -361,7 +358,7 @@ export function initWaSheet({ film, sfx, dialog = document.getElementById('wa-sh
       prefill(resolved, opts.trigger);
       showView(resolved.contact);
       if (!dialog.open) {
-        openDialog(dialog, { trigger: state.trigger, film, onClose: clearHash });
+        openDialog(dialog, { trigger: state.trigger, onClose: clearHash });
       }
       stepper.go(resolved.contact ? 0 : startStep(resolved), { focus: !resolved.contact, cause: 'open' });
       if (resolved.contact) parts.reach.querySelector('[data-sheet-call]')?.focus({ preventScroll: true });

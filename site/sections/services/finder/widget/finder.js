@@ -54,7 +54,7 @@ function categoryOptions() {
     <optgroup label="Cargado Strategies' own">${foundersOnly.map((c) => option(c.slug, c.name)).join('')}</optgroup>`;
 }
 
-export function initFinder({ root, film, onPlace = () => {}, onError = () => {}, onRender = () => {} }) {
+export function initFinder({ root, onPlace = () => {}, onError = () => {}, onRender = () => {} }) {
   const el = elements(root);
   const state = { category: null, type: null, place: null };
   let map = null;
@@ -66,14 +66,12 @@ export function initFinder({ root, film, onPlace = () => {}, onError = () => {},
     maxPerPage: () => PER_PAGE,
     render: (slots) => { el.results.innerHTML = slots.join(''); },
     noun: 'results',
-    film,
     onRender: () => onRender(),
   });
   const tabs = createTabs(root, {
     modes: TAB_MODES,
     label: 'Partner finder',
     panelStop: false,
-    film,
     onChange: () => { pager.refresh(); onRender(); },
     onModeChange: () => onRender(),
   });

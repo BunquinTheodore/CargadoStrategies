@@ -56,10 +56,10 @@ test('package cards mark placeholders and escape owner copy', async () => {
   assert.match(card, /href="contact\.html\?service=graphics#book"/);
 });
 
-test('every service photo the scenes defer to exists, with its Unsplash credits', () => {
+test('every service photo the sections show exists, with its Unsplash credits', () => {
   const html = readAssembled(`${SITE}services.html`);
-  const files = [...html.matchAll(/data-srcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((part) => part.trim().split(/\s+/)[0]));
-  assert.ok(files.length >= 20, `${files.length} photo files`);
+  const files = [...html.matchAll(/\ssrcset="([^"]*img\/services\/[^"]+)"/g)].flatMap((m) => m[1].split(',').map((part) => part.trim().split(/\s+/)[0]));
+  assert.ok(files.length >= 8, `${files.length} photo files`);
   files.forEach((file) => assert.ok(existsSync(`${SITE}${file}`), file));
   assert.ok(existsSync(`${SITE}assets/img/services/CREDITS.md`));
 });

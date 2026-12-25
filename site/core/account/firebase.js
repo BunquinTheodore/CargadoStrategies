@@ -6,7 +6,7 @@
  * - Null when config FIREBASE is empty (isFirebaseConfigured): nothing is fetched,
  *   and the app pages show "Accounts are coming soon".
  * - The SDK (10.12.2) comes from the official gstatic ES module CDN, on the first
- *   call only. build.mjs keeps these URLs external. Film pages reach this module
+ *   call only. build.mjs keeps these URLs external. Public pages reach this module
  *   only through the header account button, and only when a session is stored.
  * - Never Analytics: the Privacy Policy promises no analytics.
  * - SDK logging is silenced: failures reach the caller as rejected promises and

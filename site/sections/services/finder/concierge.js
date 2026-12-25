@@ -12,14 +12,11 @@
  * `sheet` is the sheet API or the Promise main.js returns for it.
  * Submit goes to the sheet's "Open WhatsApp" step, or to step 1 when no service is chosen.
  */
-import { CATEGORIES, PARTNERS, FINDER_MIN_PARTNERS } from '../../../assets/js/config.js';
+import { CATEGORIES } from '../../../assets/js/config.js';
 import { titleCase } from '../../../core/lib/text-case.js';
 
 const CONTEXT = 'services';
 const PROMPT = 'Choose a service';
-
-/** True while the concierge stands in for the finder. */
-export const conciergeActive = () => PARTNERS.length < FINDER_MIN_PARTNERS;
 
 function fillOptions(select) {
   if (!select || select.options.length) return;

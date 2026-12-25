@@ -1,47 +1,23 @@
-/* 6b. The services Cargado Strategies delivers itself (v2 §6.1; S4a ours-consultation, S5a-S5e: ours-web,
-   ours-creative, ours-software, ours-contractor, ours-trade): the shared head, description and action. No prices:
-   each scene books a free consultation (contact.html#book), with the WhatsApp sheet as the link.
-   Each scene's own file places the groups; the phone composition is at the end of this file. */
-.own__title { font-size: min(var(--fs-mega), 20cqh); max-width: none; text-wrap: balance; }
-.own__title--d1 { font-size: min(var(--fs-d1), 9cqh); }
-.own__body { display: grid; gap: var(--space-s); }
-.own__desc { max-width: 52ch; font-size: var(--fs-lead); line-height: 1.5; }
-.own__action { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-l); }
-
-/* Service photos (owner, 2026-11-01; scene-photos.js loads them near their scene): a greyscale photo
-   blended into the field behind everything, fading out toward the copy, so the palette stays black and gold.
-   They are each scene's picture (owner, 2026-11-07: they replace the 3D motifs), so they show clearly on
-   the side away from the copy. */
-/* Full bleed: the scene inner is the content column, so the photo spans the viewport from its centre. */
-.scene-photo { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -2; overflow: hidden; pointer-events: none; }
-.scene-photo__img {
-  width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: luminosity; transition: opacity .9s var(--ease-out);
-  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 82%);
-  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 82%);
+/* The services Cargado Strategies provides itself: a photo and its text, side by side,
+   the photo changing sides down the page; .own--wide runs the photo across the page first. */
+.own__grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr;
+  column-gap: clamp(28px, 5vw, 88px); row-gap: var(--space-l);
 }
-.scene-photo__img[srcset] { opacity: var(--photo-o, .55); }
-[data-field="bone"] .scene-photo__img { --photo-o: .42; mix-blend-mode: multiply; }
-[data-field="gold"] .scene-photo__img { --photo-o: .36; mix-blend-mode: multiply; }
-html.rm .scene__inner:has(> .scene-photo) { isolation: isolate; }
-html.rm .scene-photo__img { transition: none; }
-@media (max-width: 759px) {
-  .scene-photo__img { -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, .4) 45%, transparent 75%); mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, .4) 45%, transparent 75%); }
-  .scene-photo__img[srcset] { opacity: calc(var(--photo-o, .55) * .7); }   /* the copy sits over the band */
+.own__photo { grid-row: 1 / 3; aspect-ratio: 4 / 5; }
+.own__head { display: grid; gap: var(--space-m); align-content: start; }
+.own__body { display: grid; gap: var(--space-l); align-self: end; justify-items: start; }
+.own__desc { max-width: 38ch; }
+.own__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px var(--gap-col); width: 100%; font: 400 clamp(1.25rem, 1.1rem + .6vw, 1.625rem)/1.25 var(--font-display); }
+.own--flip .own__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.own--flip .own__photo { grid-column: 2; }
+.own--flip :is(.own__head, .own__body) { grid-column: 1; }
+.own--wide .own__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto; }
+.own--wide .own__photo { grid-row: 1; grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+.own--wide .own__body { align-self: start; }
+@media (max-width: 899px) {
+  .own__grid, .own--flip .own__grid, .own--wide .own__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-m); }
+  .own .own__photo { grid-row: auto; grid-column: 1; aspect-ratio: 3 / 2; margin-bottom: var(--space-s); }
+  .own .own__head, .own .own__body { grid-column: 1; }
 }
-
-@media (max-width: 759px) {
-  .own__head { gap: var(--space-xs); }
-  .own__title { font-size: min(var(--fs-statement), 13vw, 9svh); line-height: .98; }   /* long words never over statement size */
-  .own__title--d1 { font-size: clamp(2rem, 9vw, 2.5rem); }
-  .own__desc { font-size: 1.0625rem; }
-  .own__action { flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
-  .own__action .btn { width: 100%; }
-  .own__action .link { align-self: center; }
-}
-/* Short phones (360 × 740 and under): the rule steps out and the description takes the reading-line
-   size, so the scene keeps its 18 % air. */
-@media (max-width: 759px) and (max-height: 760px) {
-  .own__head .rule { display: none; }
-  .own__desc { font-size: var(--fs-note); line-height: var(--lh-note); }
-}
+@media (max-width: 559px) { .own .btn { width: 100%; } }

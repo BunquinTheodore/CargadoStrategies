@@ -1,5 +1,7 @@
-/* 3. C2 · Reach: the head, then WhatsApp, email, Facebook and the address as rows ----------------- */
-#reach :is(.scene__pan, html.rm .scene__inner) { justify-content: center; gap: var(--space-xl); }
-.reach__title { max-width: 16ch; }
-.reach__rows { width: 100%; max-width: 1100px; }
-.reach__row .row__meta { overflow-wrap: anywhere; }
+/* The other ways in, as a ledger; long values wrap instead of overflowing. */
+.reach__row { grid-template-columns: var(--label-col); column-gap: var(--gap-col); }
+.reach__row .row__arrow { grid-area: 1 / 2; justify-self: end; }
+.reach__row .row__meta { font-size: var(--fs-lead); overflow-wrap: anywhere; }
+@media (max-width: 1099px) {
+  .reach__row { grid-template-columns: minmax(0, 1fr) auto; }
+}

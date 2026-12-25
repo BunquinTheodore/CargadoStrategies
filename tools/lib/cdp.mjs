@@ -1,15 +1,12 @@
 /**
- * Shared headless-Chrome plumbing for the Round 5 tools (fit-audit, shoot, seek-test,
- * console-check, perf-gate, compliance-diff, build-kerning).
+ * Shared headless-Chrome plumbing for the tools (shoot, console-check, compliance-diff,
+ * gen-images).
  *
  * - launchChrome() starts its own Chrome with an isolated profile and a random debugging
  *   port, so the tools run next to any other browser session (and never touch the
  *   user's dev server or profile). Needs Node 22+ (global WebSocket and fetch).
  * - cdp() is a minimal Chrome DevTools Protocol client: send / on / once.
- * - interceptResponses() rewrites matching responses in flight (CDP Fetch); nothing on
- *   disk changes.
- * - filmHook() rewrites film.js so initFilm()'s result is exposed on window (api.md §18:
- *   `export function initFilm(` keeps exactly that signature).
+ * - stayOn() blocks top-level navigations to any other origin.
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -18,10 +15,9 @@ import { join } from 'node:path';
 
 export const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 export const PAGES = ['index.html', 'services.html', 'story.html', 'partners.html', 'contact.html', 'legal.html'];
-/** App pages (v2 §8: account, dashboards). Not scroll films: console-check only (no fit-audit, seek-test or shoot). */
+/** App pages (account, dashboards). */
 export const APP_PAGES = ['account.html', 'dashboard.html', 'partner-dashboard.html', 'admin.html'];
-export const VIEWPORTS_ALL = ['1920x1080', '1536x864', '1440x900', '1366x768', '1280x720', '1024x768', '768x1024', '390x844', '360x740'];
-export const VIEWPORTS_REVIEW = ['1440x900', '1280x720', '390x844', '360x740'];
+export const VIEWPORTS_REVIEW = ['1440x900', '820x1180', '390x844'];
 export const LOAD_TIMEOUT_MS = 15000;
 const START_POLLS = 50;
 const START_POLL_MS = 200;
@@ -144,54 +140,22 @@ export async function launchChrome({ args = [], prefix = 'cs-tool-' } = {}) {
 }
 
 /**
- * Rewrite responses in flight. rules: [{ pattern: 'glob for Fetch', test: RegExp, rewrite(url, body) → body }].
- * Only text bodies with status 200 are rewritten; everything else continues untouched.
- * stayOn: an origin; top-level navigations anywhere else (a wa.me link, Facebook) are blocked,
- * so a tool's click can never take the page away.
+ * Keep the page on one origin: top-level navigations anywhere else (a wa.me link, Facebook)
+ * are blocked, so a tool's click can never take the page away.
  */
-export function interceptResponses(api, rules, { stayOn } = {}) {
+export function stayOn(api, origin) {
   const { send, on } = api;
-  on('Fetch.requestPaused', async (p) => {
-    try {
-      if (p.responseStatusCode === undefined && !p.responseErrorReason) {
-        const away = p.resourceType === 'Document' && stayOn && new URL(p.request.url).origin !== stayOn;
-        return void (await (away ? send('Fetch.failRequest', { requestId: p.requestId, errorReason: 'BlockedByClient' })
-          : send('Fetch.continueRequest', { requestId: p.requestId })));
-      }
-      const rule = rules.find((r) => r.test.test(p.request.url));
-      if (!rule || p.responseStatusCode !== 200) return void (await send('Fetch.continueRequest', { requestId: p.requestId }));
-      const { body, base64Encoded } = await send('Fetch.getResponseBody', { requestId: p.requestId });
-      const text = base64Encoded ? Buffer.from(body, 'base64').toString('utf8') : body;
-      const headers = (p.responseHeaders || []).filter((h) => !/^(content-length|content-encoding|etag|last-modified)$/i.test(h.name));
-      await send('Fetch.fulfillRequest', {
-        requestId: p.requestId, responseCode: 200, responseHeaders: headers,
-        body: Buffer.from(rule.rewrite(p.request.url, text), 'utf8').toString('base64'),
-      });
-    } catch (e) {
-      if (process.env.TOOLS_DEBUG) process.stderr.write(`rewrite failed ${p.request.url}: ${e.message}\n`);
-      send('Fetch.continueRequest', { requestId: p.requestId }).catch(() => {});
-    }
+  on('Fetch.requestPaused', ({ requestId, request }) => {
+    const away = new URL(request.url).origin !== origin;
+    const reply = away ? send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' }) : send('Fetch.continueRequest', { requestId });
+    reply.catch((e) => { if (process.env.TOOLS_DEBUG) process.stderr.write(`request ${request.url}: ${e.message}\n`); });
   });
-  const patterns = rules.map((r) => ({ urlPattern: r.pattern, requestStage: 'Response' }));
-  if (stayOn) patterns.push({ urlPattern: '*', resourceType: 'Document', requestStage: 'Request' });
-  return send('Fetch.enable', { patterns });
-}
-
-/** film.js rewrite rule exposing initFilm()'s result as `window[hook]`. */
-export function filmHook(hook) {
-  return {
-    pattern: '*/film.js*',
-    test: /\/film\.js(\?|$)/,
-    rewrite: (url, body) => (/export function initFilm\(/.test(body)
-      ? `${body.replace(/export function initFilm\(/, 'function __csToolInitFilm(')}
-export function initFilm(o) { const f = __csToolInitFilm(o); window.${hook} = f; return f; }\n`
-      : body),
-  };
+  return send('Fetch.enable', { patterns: [{ urlPattern: '*', resourceType: 'Document', requestStage: 'Request' }] });
 }
 
 /**
- * Viewport and input emulation. touch: a coarse primary pointer with no hover (api.md §18),
- * set before navigation so the head script picks touch-cut mode.
+ * Viewport and input emulation. touch: a coarse primary pointer with no hover,
+ * set before navigation.
  */
 export async function setViewport(send, w, h, { touch = false } = {}) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: touch });
@@ -199,7 +163,7 @@ export async function setViewport(send, w, h, { touch = false } = {}) {
   await send('Emulation.setEmitTouchEventsForMouse', { enabled: touch, configuration: touch ? 'mobile' : 'desktop' });
 }
 
-/** Emulated media features: reduced motion (flow mode) and the pointer/hover pair (touch). */
+/** Emulated media features: reduced motion and the pointer/hover pair (touch). */
 export function setMedia(send, { reduce = false, touch = false } = {}) {
   const features = [{ name: 'prefers-reduced-motion', value: reduce ? 'reduce' : 'no-preference' }];
   if (touch) {
@@ -215,25 +179,14 @@ export async function navigate(api, url) {
   return loaded;
 }
 
-/**
- * In-page wait for the engine (Round 4 and Round 5 shapes): fonts, the hooked film, its
- * `ready` promise and html.film-ready. Returns { hooked, film, mode, ready, count, waited }.
- */
-export const waitReadyExpr = (hook, timeoutMs) => `(async () => {
+/** In-page wait for the fonts and, on the public pages, core/main.js boot() (html.is-ready). Returns { ready, waited }. */
+export const waitReadyExpr = (timeoutMs) => `(async () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await document.fonts.ready;
   const t0 = performance.now();
   const h = document.documentElement;
-  while (!window.${hook} && !h.classList.contains('rm') && !h.classList.contains('film-ready') && performance.now() - t0 < ${timeoutMs}) await sleep(50);
-  const f = window.${hook};
-  if (f && f.ready) await Promise.race([f.ready, sleep(${timeoutMs})]);
-  while (!h.classList.contains('film-ready') && f && f.mode && performance.now() - t0 < ${timeoutMs}) await sleep(50);
+  const isApp = h.hasAttribute('data-app');
+  while (!isApp && !h.classList.contains('is-ready') && performance.now() - t0 < ${timeoutMs}) await sleep(50);
   await sleep(200);
-  const mode = f && f.mode ? f.mode : (h.dataset.mode || (h.classList.contains('film') ? 'cut' : h.classList.contains('touch-cut') ? 'touch-cut' : 'flow'));
-  return { waited: Math.round(performance.now() - t0), hooked: !!f, film: f ? !!f.enabled : mode !== 'flow', mode,
-    ready: h.classList.contains('film-ready'), count: document.querySelectorAll('section.scene').length,
-    coarse: matchMedia('(pointer: coarse)').matches };
+  return { waited: Math.round(performance.now() - t0), ready: isApp || h.classList.contains('is-ready') };
 })()`;
-
-/** Index of the current scene for either engine shape. */
-export const CURRENT = (hook) => `(window.${hook} ? (window.${hook}.current ?? window.${hook}.active) : -1)`;

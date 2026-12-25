@@ -1,18 +1,11 @@
-/* 2. P1 · Hero: text in cols 1-7 bottom-anchored, Canada in cols 8-12 bleeding right ---------- */
-#hero .scene__pan { justify-content: flex-end; }
-.hero__map {
-  --m: min(64svh, 44vw);
-  position: absolute; top: calc(50% - var(--m) / 2); height: var(--m);
-  left: 60%; right: calc((100% - 100vw) / 2);
+/* The opening for professionals: the headline, with the dotted map standing beside it. */
+.phero { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: var(--gap-col); row-gap: var(--space-xl); align-items: end; }
+.phero__copy { display: grid; gap: var(--space-l); }
+.phero__title { font-size: clamp(3.25rem, 1rem + 8.2vw, 9.5rem); margin-right: -40%; }
+.phero__copy > .t-lead { max-width: 48ch; }
+.phero__map { width: 100%; height: auto; }
+@media (max-width: 899px) {
+  .phero { grid-template-columns: minmax(0, 1fr); }
+  .phero__title { margin-right: 0; }
+  .phero__map { max-width: 560px; margin-inline: auto; }
 }
-.hero__copy {
-  position: relative; display: flex; flex-direction: column; gap: var(--group-gap);
-  width: min(58.4%, 50rem); padding-bottom: clamp(8px, 5cqh, 64px);
-}
-.hero__title { font-size: min(var(--fs-statement), 12.5svh); max-width: 12ch; }
-.hero__body { display: grid; gap: var(--space-m); }
-.hero__lead { max-width: 54ch; text-wrap: balance; }   /* even line lengths, no short last line (owner, 2026-10-20) */
-.hero__hook { margin: 0; font: italic 400 clamp(1.375rem, calc(1rem + 1.1 * var(--u)), 2rem)/1.25 var(--font-display); color: var(--fg); max-width: 34ch; }
-.hero__hook .ph { font-style: normal; }
-/* The CTA and the founding hook on one row (owner, 2026-10-20); phones stack them (the CTA is full width). */
-.hero__action { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); }

@@ -1,21 +1,10 @@
-/* 6. H5 · Find: text in cols 1-5, the globe → map filling cols 5-12, bleeding right and down -- */
-#find .scene__pan { justify-content: flex-end; }
-.find__map {
-  position: absolute; top: 0; left: max(40%, calc(min(42%, 36rem) + 2 * var(--gap-col)));
-  right: calc((100% - 100vw) / 2); bottom: calc(-1 * var(--scene-pad-bottom) - var(--bottom-h));
-}
-.find__copy {
-  position: relative; display: flex; flex-direction: column; gap: var(--group-gap);
-  width: min(42%, 36rem); padding-bottom: clamp(8px, 3cqh, 40px);
-}
-.find__head .t-d1 { font-size: min(var(--fs-d1), 8.5cqh); }
-.find__body { max-width: 44ch; }
-.find__action { display: grid; gap: var(--space-m); justify-items: start; }
-/* Wide, short screens: the copy runs further toward the map instead of leaving a dead band in
-   the middle (the map keeps its own box, measured from the narrower column above). */
-@media (min-width: 1280px) and (min-aspect-ratio: 3/2) {
-  #find .scene__pan { justify-content: center; }   /* the copy sits in the middle, not on the floor (owner, 2026-10-20) */
-  .find__copy { width: min(50%, 48rem); padding-bottom: 0; }
-  .find__head .t-d1 { font-size: min(var(--fs-d1), 10cqh); }
-  .find__body { max-width: 50ch; font-size: clamp(var(--fs-lead), 2.6svh, 1.625rem); }
+/* The partner services, two columns of plain rows. */
+.find__body { display: grid; gap: var(--space-l); }
+.find__rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-col); }
+.find__rows > li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+.row--plain { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 759px) {
+  .find__rows { grid-template-columns: minmax(0, 1fr); }
+  .find__rows > li:nth-last-child(2) { border-bottom: 0; }
+  .find__body .btn { width: 100%; }
 }

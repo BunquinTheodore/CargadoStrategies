@@ -10,6 +10,6 @@ export class ProfileDialog extends Section {
   static id = 'profile-dialog';
 
   mount() {
-    initProfiles({ dialog: this.el, film: this.film, onInquiry: this.ctx.inquireAbout });
+    initProfiles({ dialog: this.el, onInquiry: this.ctx.inquireAbout });
   }
 }

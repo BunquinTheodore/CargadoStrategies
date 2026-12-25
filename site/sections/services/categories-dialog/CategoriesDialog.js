@@ -1,8 +1,8 @@
 /**
  * The categories dialog (#categories-dialog): the rail and one category's
  * detail (services-categories.js). Opened by "See Every Kind of Help →"
- * on S6 and by every deep link that names a category (data-open on #finder,
- * `cs:open`); a category's scene link leaves the dialog for that scene.
+ * in #finder and by every deep link that names a category (data-open on #finder,
+ * `cs:open`); a category's section link leaves the dialog for that section.
  */
 import { Section } from '../../../core/Section.js';
 import { categoryBySlug } from '../../../assets/js/config.js';
@@ -35,6 +35,6 @@ export class CategoriesDialog extends Section {
   open({ slug, trigger } = {}) {
     if (slug) this.categories.select(slug, { drill: true });
     else this.categories.showRail();
-    if (!this.el.open) openDialog(this.el, { trigger, film: this.film });
+    if (!this.el.open) openDialog(this.el, { trigger });
   }
 }

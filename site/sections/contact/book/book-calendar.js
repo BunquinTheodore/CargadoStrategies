@@ -10,8 +10,7 @@
  * One roving tab stop: arrows move a day or a week, Home/End the week's ends,
  * PageUp/PageDown a month, and focus crosses into the next or previous month.
  * Selection follows focus onto an open day, as the old radio chips did, so the
- * day a keyboard visitor lands on is the day that gets booked. The grid role
- * also keeps those keys from cutting the scroll film (film-snap EDITOR_ROLES).
+ * day a keyboard visitor lands on is the day that gets booked.
  * Pure date maths live in booking-ui.js (monthGrid, shiftDate, …).
  */
 import { WEEKDAYS, clampDate, dayLabel, monthGrid, monthKeyOf, shiftDate, shiftMonth } from './booking-ui.js';
@@ -75,7 +74,7 @@ export function createCalendar(root, { days, isOpen, onChoose }) {
   }
 
   /** Disable a month arrow; when it holds focus, hand focus to the other arrow first, so it
-   *  never falls to <body> (where the next arrow key would cut the film away from the form). */
+   *  never falls to <body> (where the next arrow key would scroll the page away from the form). */
   function setArrow(arrow, off, other) {
     if (off && arrow === document.activeElement) other.focus({ preventScroll: true });
     arrow.disabled = off;

@@ -55,7 +55,7 @@ export function profileBody(partner, category) {
  * Wire every "View Profile" button on the page to `dialog`.
  * `onInquiry(slug)` runs after the dialog closes when the visitor picks "Send an Inquiry".
  */
-export function initProfiles({ dialog, film, onInquiry = () => {} }) {
+export function initProfiles({ dialog, onInquiry = () => {} }) {
   if (!dialog) return;
   const title = dialog.querySelector('#profile-title');
   const body = dialog.querySelector('[data-profile-body]');
@@ -68,7 +68,7 @@ export function initProfiles({ dialog, film, onInquiry = () => {} }) {
     if (!partner || !category) return;
     title.textContent = partner.business;
     body.innerHTML = profileBody(partner, category);
-    openDialog(dialog, { trigger, film });
+    openDialog(dialog, { trigger });
   });
 
   body.addEventListener('click', (event) => {

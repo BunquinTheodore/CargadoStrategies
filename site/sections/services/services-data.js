@@ -3,7 +3,7 @@
  * inquiry form, plus the partner renderers more than one section needs (the
  * "View Profile" trigger and the type names; the profile dialog itself is
  * sections/services/profile-dialog). The founder's own businesses (CR13) each
- * have their own scene (Graphics and Virtual Assistant share #ours-creative).
+ * have their own section.
  */
 import { CATEGORIES, INSURANCE_INQUIRY_URL, PARTNERS } from '../../assets/js/config.js';
 import { escapeHtml, placeholderCard } from '../../core/chrome/chrome.js';
@@ -11,7 +11,7 @@ import { escapeHtml, placeholderCard } from '../../core/chrome/chrome.js';
 /** The CTA of the services Cargado Strategies delivers itself (v2 spec §6.1): no prices, a consultation first. */
 export const BOOK_CTA = 'Book a Free Consultation';
 
-/** The Contact page's booking scene, with the service preselected. */
+/** The Contact page's booking form, with the service preselected. */
 export const bookingHref = (slug) => `contact.html?service=${encodeURIComponent(slug)}#book`;
 
 const bookingOffer = (slug, scene, name) => Object.freeze({ scene, name, cta: BOOK_CTA, href: bookingHref(slug) });

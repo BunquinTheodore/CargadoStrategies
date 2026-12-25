@@ -2,7 +2,7 @@
  * check-config (R4 services.md §7.7, DIRECTION §5 C19 / §14): validates site/assets/js/config.js
  * before a build. build.mjs runs it first and stops on any error.
  *
- *   node tools/check-config.mjs [--fixture=partners-max]   (also checks a fit-audit fixture)
+ *   node tools/check-config.mjs [--fixture=partners-max]   (also checks a partner fixture)
  *
  * PARTNERS: every displayed field is capped (the services §7.7 table), ids are unique, the
  * category is a partner-capable CATEGORIES slug, types belong to that category, coordinates
@@ -131,7 +131,7 @@ export async function checkConfig({ fixture } = {}) {
   const config = await import(`${pathToFileURL(CONFIG).href}?t=${Date.now()}`);
   const errors = [...checkPartners(config.PARTNERS, config.CATEGORIES || []), ...checkRound5(config), ...checkV2(config)];
   if (fixture) {
-    const file = /[\\/]|\.json$/.test(fixture) ? resolve(ROOT, fixture) : join(ROOT, 'tools/fit-states/fixtures', `${fixture}.json`);
+    const file = /[\\/]|\.json$/.test(fixture) ? resolve(ROOT, fixture) : join(ROOT, 'tools/fixtures', `${fixture}.json`);
     if (!existsSync(file)) errors.push(`fixture not found: ${file}`);
     else {
       const data = JSON.parse(readFileSync(file, 'utf8'));

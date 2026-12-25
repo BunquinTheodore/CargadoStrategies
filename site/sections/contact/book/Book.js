@@ -12,13 +12,7 @@ export class Book extends Section {
   mount() {
     this.form = initBooking({
       panel: this.el.querySelector('#book-panel'),
-      film: this.film,
-      sound: this.ctx.sound,
       service: this.ctx.service || '',
     });
-  }
-
-  focusTitle() {
-    this.el.querySelector('.stepper__title')?.focus({ preventScroll: true });
   }
 }

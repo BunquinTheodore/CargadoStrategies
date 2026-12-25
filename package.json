@@ -12,21 +12,15 @@
     "start": "npm run build && npm run serve",
     "test": "node --test \"tests/**/*.test.mjs\"",
     "check:config": "node tools/check-config.mjs --fixture=partners-max",
-    "audit:fit": "node tools/fit-audit.mjs",
-    "audit:seek": "node tools/seek-test.mjs",
     "audit:console": "node tools/console-check.mjs",
     "audit:compliance": "npm run build && node tools/compliance-diff.mjs --dist",
-    "perf": "npm run build && node tools/perf-gate.mjs",
     "shoot": "node tools/shoot.mjs --vp=review"
   },
   "devDependencies": {
     "@fontsource/manrope": "5.1.0",
     "@fontsource/poppins": "5.1.0",
     "@fontsource/tinos": "5.1.0",
-    "esbuild": "0.24.0",
-    "gsap": "3.12.5",
-    "lenis": "1.1.13",
-    "three": "0.186.1"
+    "esbuild": "0.24.0"
   },
   "engines": {
     "node": "24.x"

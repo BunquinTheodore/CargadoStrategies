@@ -13,8 +13,6 @@ import { BOOK_CTA, bookingHref } from '../services-data.js';
 
 const TRIGGER = '[data-packages]';
 const PLACEHOLDER = /^\[[^\]]*\]$/;
-/** The service photo shown over the cards (the scene photos, assets/img/services/). */
-export const photoFor = (slug) => `assets/img/services/${slug}-1600.webp`;
 
 /** Owner copy, escaped; a whole-[bracket] value is marked as a placeholder. */
 const text = (value) => {
@@ -60,9 +58,8 @@ export class PackagesDialog extends Section {
     const packs = PACKAGES[slug];
     if (!packs) return;
     this.title.textContent = `${packagesTitle(slug)} Packages`;
-    this.body.innerHTML = `<img class="pkg__photo" src="${photoFor(slug)}" alt="" width="1600" height="1000" decoding="async">
-      <div class="pkg__grid">${packs.map((pack, i) => packageCard(pack, slug, i + 1)).join('')}</div>`;
-    openDialog(this.el, { trigger, film: this.film });
+    this.body.innerHTML = `<div class="pkg__grid">${packs.map((pack, i) => packageCard(pack, slug, i + 1)).join('')}</div>`;
+    openDialog(this.el, { trigger });
   }
 
   destroy() {
