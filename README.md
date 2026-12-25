@@ -136,7 +136,7 @@ Owner-approved text removals are recorded in `plan/round5/compliance-baseline.js
   - no footer fine print and no "We only message from" line;
   - several partner, commission and coaching notices removed;
   - no Sound/Motion switches (the redesign has no sound; motion is calm by client request, 2026-11-07: one gentle rise, no loops).
-- **Legal page:** final, with no visible draft markers (the v2 clauses carry an invisible `data-draft="pending-lawyer-review"` marker until a lawyer approves them). Its privacy contact, Lee Holgado at the email above, is written into `sections/legal/privacy/privacy.html`.
+- **Legal page:** final, with no visible draft markers (the v2 clauses are lawyer approved, owner 2026-12-25). Its privacy contact, Lee Holgado at the email above, is written into `sections/legal/privacy/privacy.html`.
 - **Nav:** centred, with Home, Services, Story, For Professionals, Contact (v2), plus the Log In / account button.
 - **Footer:** shows WhatsApp, the email, the Facebook page name and the address, with © under the brand.
 - **Story page:** carries the logo story (W = Wealth, C = Cargado, Mark 11:24, KJV).
@@ -150,5 +150,4 @@ The full numbered list is in `Downloads/Cargado-Info-Needed.txt`. The main items
 - **Signature:** Lee's signature (`FOUNDER_SIGNATURE`). The photos are in (`FOUNDER_PHOTOS`, v2).
 - **Domain:** the live domain (`SITE_URL`) and, optionally, a Cargado sender domain in Resend.
 - **v2 setup:** Google Calendar and Firebase (the two guides in `docs/`), and the one-line descriptions of the six new services (`[One-line description]` in `CATEGORIES`).
-- **Legal drafts:** the clauses marked `data-draft="pending-lawyer-review"` need a Canadian lawyer's review (`site/sections/legal/CLAUDE.md`).
 - **Remaining brackets:** a few remain on the Partners application form (licence-check method, commission terms) and in Services (insurance licence, prices).

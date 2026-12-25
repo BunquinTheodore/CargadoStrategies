@@ -80,7 +80,7 @@ Do not upload `site/`: its page files are shells that only `serve.mjs` and the b
 | `story.html` | Our story | The founder's statement with her portrait, where it began, the logo (W for Wealth, C for Cargado, Mark 11:24), values, close |
 | `partners.html` | For professionals | Offer, how it works, tiers (Community / Growth / Premier), founding-partner offer, application form, questions, close |
 | `contact.html` | Contact | Book a free 10-minute consultation (day, Central Time slot, details), then WhatsApp, email, Facebook page and address |
-| `legal.html` | Legal | Contents, professional disclosure, privacy policy, terms of use, partner code of conduct, questions, close (clauses marked `data-draft="pending-lawyer-review"`, invisible) |
+| `legal.html` | Legal | Contents, professional disclosure, privacy policy, terms of use, partner code of conduct, questions, close |
 | `account.html` | Log in (app page) | Log in, sign up (optional referral code), password reset, Google sign-in |
 | `dashboard.html` | Client dashboard (app page) | Points balance and history, bookings, referral links, profile |
 | `partner-dashboard.html` | Partner dashboard (app page) | Profile, referrals |
@@ -134,7 +134,7 @@ Nothing on the site invents people, partners, reviews, numbers or licence number
 
 - **Insurance** (founder's business): `[insurance company]`, `[company name]`, `[licence #]`, `[regulator]` on the home and services pages, and in the legal disclosure.
 - **Business strategy** and **outsourcing**: `[company name]`, offer prices `[$x]` / `[$y]`, the guarantee wording, `[Role 1–4]` and `[what this role takes off your plate]`.
-- **Legal page**: `[date]` (updated), `[privacy officer name and email]`, `[Retention period.]`, `[province]` (governing law), cookie and analytics tools, entity names and licence numbers. The whole legal page must be reviewed by a lawyer in Canada before launch; the "Draft" banner (`<aside class="legal-draft">` near the top of `legal.html`) and the draft fine print in `sections/legal/contents/contents.html` stay until then.
+- **Legal page**: lawyer approved (owner, 2026-12-25).
 
 ### 3. Numbers and promises
 
@@ -203,6 +203,6 @@ For a category with `ownership: 'founder'` or `'both'`, also add its offer and c
 
 - Replace every `[bracket]` (search for `class="ph"`).
 - Set `VIDEO`, `CONTACT_EMAIL`.
-- Have the legal page and every commission notice reviewed by a lawyer in Canada, then remove the Draft banner.
+- The legal page is lawyer approved (owner, 2026-12-25). Have any new legal wording reviewed the same way.
 - Check each page on a phone and a desktop, with motion on and with reduced motion emulated.
 - Set `SITE_URL` to the real domain, run `npm run build`, and upload `dist/` (see *Build, serve and deploy*). After any edit in `site/`, build again before uploading.
