@@ -68,7 +68,7 @@ const RETIRED_BRACKETS = {
 const SEND_NOTE = 'Nothing is sent until you tap send.';
 const C22_SEND = 'Opens WhatsApp with your message written. Nothing is sent until you tap send.';
 const REMOVED = /^\(removed\)$/;
-const ITEM_KINDS = ['notice', 'hint', 'offerFine', 'legalDraft', 'fineprint'];
+const ITEM_KINDS = ['notice', 'hint', 'offerFine', 'fineprint'];
 
 /** Pages a regenerated baseline covers (contact.html joined in v2). */
 const REGEN_PAGES = ['index.html', 'services.html', 'story.html', 'partners.html', 'legal.html', 'contact.html'];
@@ -77,8 +77,8 @@ const KEYWORDS = ['commission', 'independent', 'coaching only', 'not a recommend
   'Mark 11:24', 'Connected by Purpose', 'Ours', 'policy review site', 'points', 'Central Time', 'privacy policy', 'consent'];
 const REGEN_NOTE = 'Regenerated 2026-10-25 from the built pages after the owner-approved rewrite of all copy into the third person '
   + '(spec docs/superpowers/specs/2026-10-25-cargado-v2-design.md §5, §6.6, §6.8): notices, legal text and FAQ answers now name '
-  + '"Cargado Strategies" instead of "we/us/our". Legal sentences marked data-draft="pending-lawyer-review" are builder drafts '
-  + 'a Canadian lawyer reviews before launch. The gate protects this wording word for word from now on.';
+  + '"Cargado Strategies" instead of "we/us/our". The legal wording is lawyer approved (owner, 2026-12-25). '
+  + 'The gate protects this wording word for word from now on.';
 
 const cli = parseArgs();
 const opts = { base: cli.base, dist: cli.has('dist'), pages: cli.pages, json: cli.has('json'), regenerate: cli.has('regenerate') };
@@ -184,13 +184,13 @@ const EXTRACT = (keywords, dynamic) => `(() => {
   const keyed = [...document.querySelectorAll('p, li, h1, h2, h3, summary, label, figcaption')].filter(leaf)
     .flatMap((el) => sentences(el.textContent).filter((s) => words.some((w) => w.test(s))).map((s) => item(el, s)));
   return {
-    notice: grab('.notice'), hint: grab('.hint'), offerFine: grab('.offer__fine, .offer-line'), legalDraft: grab('[data-draft]'),
+    notice: grab('.notice'), hint: grab('.hint'), offerFine: grab('.offer__fine, .offer-line'),
     fineprint: grab('.fineprint'), ph: grab('.ph'), details: details.filter((x) => x.answer),
     sentences: [...compliance, ...keyed].filter((x) => x.text.length > 3),
   };
 })()`;
 
-const KINDS = ['notice', 'hint', 'offerFine', 'legalDraft', 'fineprint', 'ph', 'details', 'sentences'];
+const KINDS = ['notice', 'hint', 'offerFine', 'fineprint', 'ph', 'details', 'sentences'];
 const keyOf = (x) => `${x.where}|${x.text ?? `${x.question}|${x.answer}`}`;
 
 /** Two reads of a page merged, duplicates (same place and text) dropped. */
